@@ -535,11 +535,10 @@
                         </a>
                         {% if request.user.is_authenticated %}
                         <a href="{% url "account:logout_account" %}"
-                            class="relative text-[14px] mx-[20px] mr-[30px] transition-colors group py-2 hover:text-[#6294ff]
-                            {% if request.resolver_match.view_name == "contact:contact_us_page" %}text-[#6294ff]{% else %}text-[#67788E] text-[#6294ff]{% endif %}">
+                            class="relative text-[14px] mx-[20px] mr-[30px] transition-colors group py-2 hover:text-[#6294ff] text-[#67788E] text-[#6294ff]">
                             <span>خروج از حساب کاربری</span>
                             <span
-                                class="absolute bottom-0 right-0 {% if request.resolver_match.view_name == "contact:contact_us_page" %}w-full{% else %}w-0{% endif %} h-[2px] bg-[#6294ff] group-hover:w-full transition-all duration-300"></span>
+                                class="absolute bottom-0 right-0 h-[2px] bg-[#6294ff] group-hover:w-full transition-all duration-300"></span>
                         </a>
                         {% endif %}
                     </nav>
