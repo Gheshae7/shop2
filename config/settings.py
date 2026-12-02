@@ -64,6 +64,7 @@ INSTALLED_APPS = [
     "contact",
     "blog",
     "order",
+    "about",
 ]
 
 MIDDLEWARE = [
