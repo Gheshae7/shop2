@@ -974,12 +974,17 @@
 
             <!-- Team Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <template x-for="(member, index) in team" :key="index">
-                    <div class="team-card group relative bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden card-hover hover:shadow-xl cursor-pointer"
+                {% for team_member in team_members %}
+
+
+
+
+
+                        <div class="team-card group relative bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden card-hover hover:shadow-xl cursor-pointer"
                         @click="activeTeam = activeTeam === index ? null : index">
                         <!-- Card Top -->
                         <div class="relative overflow-hidden">
-                            <img class="w-full h-full" :src="member.emoji" alt="">
+                            <img class="w-full h-full" src="{{ team_member.image.url }}" alt="{{ team_member.full_name }}">
                             <div class="absolute top-3 right-3">
                                 <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
                             </div>
@@ -987,49 +992,65 @@
 
                         <!-- Card Body -->
                         <div class="p-6">
-                            <h3 class="text-lg font-black text-gray-900 mb-1" x-text="member.name"></h3>
-                            <p class="text-sm text-indigo-600 font-semibold mb-3" x-text="member.role"></p>
+                            <h3 class="text-lg font-black text-gray-900 mb-1">{{ team_member.full_name }}</h3>
+                            <p class="text-sm text-indigo-600 font-semibold mb-3">{{ team_member.role }}</p>
 
-                            <!-- Bio (collapsible) -->
-                            <div x-show="activeTeam === index" x-transition:enter="transition ease-out duration-300"
-                                x-transition:enter-start="opacity-0 max-h-0" x-transition:enter-end="opacity-100"
-                                class="mb-4">
-                                <p class="text-gray-500 text-sm leading-relaxed" x-text="member.bio"></p>
-                            </div>
+<details class="mb-4 group">
+    <summary class="list-none cursor-pointer text-xs text-indigo-500 font-semibold flex items-center gap-1">
+        <span class="group-open:hidden">بیشتر بدانید</span>
+        <span class="hidden group-open:inline">کمتر نشان بده</span>
+
+        <svg class="w-3 h-3 transition-transform duration-300 group-open:rotate-180"
+             fill="none"
+             stroke="currentColor"
+             viewBox="0 0 24 24">
+
+            <path stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M19 9l-7 7-7-7" />
+        </svg>
+    </summary>
+
+    <div class="mt-4">
+        <p class="text-gray-500 text-sm leading-relaxed">
+            {{ team_member.description }}
+        </p>
+    </div>
+</details>
 
                             <!-- Skills -->
-                            <div class="flex flex-wrap gap-2">
-                                <template x-for="skill in member.skills" :key="skill">
+                            <div class="flex flex-wrap gap-2 flex items-center justify-between">
+                                <div class="flex">
+                                {% for skill in team_member.skill.all %}
                                     <span
-                                        class="text-xs bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full font-semibold"
-                                        x-text="skill"></span>
-                                </template>
-                            </div>
-
-                            <!-- Expand Button -->
-                            <div class="mt-4 flex items-center justify-between">
-                                <button class="text-xs text-indigo-500 font-semibold flex items-center gap-1">
-                                    <span x-text="activeTeam === index ? 'کمتر نشان بده' : 'بیشتر بدانید'"></span>
-                                    <svg class="w-3 h-3 transition-transform duration-300"
-                                        :class="activeTeam === index ? 'rotate-180' : ''" fill="none"
-                                        stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M19 9l-7 7-7-7" />
-                                    </svg>
-                                </button>
-                                <div class="flex gap-2">
-                                    <button
-                                        class="w-7 h-7 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center hover:bg-blue-100 transition-colors">
-                                        <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24">
-                                            <path
-                                                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                                        </svg>
-                                    </button>
+                                        class="text-xs bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full font-semibold">{{ skill.name }}</span>
+                                {% endfor %}
                                 </div>
+                                {% if team_member.linkedin %}
+                                    <div class="flex gap-2">
+                                        <a href="{{ team_member.linkedin }}">
+                                        <button
+                                            class="w-7 h-7 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center hover:bg-blue-100 transition-colors">
+                                            <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24">
+                                                <path
+                                                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                                            </svg>
+                                        </button>
+                                        </a>
+                                    </div>
+                                {% endif %}
                             </div>
                         </div>
                     </div>
-                </template>
+
+
+
+
+
+
+                    
+                {% endfor %}
             </div>
 
             <!-- Join Team CTA -->

@@ -56,10 +56,10 @@ class TeamMember(BaseModel):
     
     full_name = models.CharField(max_length=150, null=False, blank=False, verbose_name='نام و نام خانوادگی')
     role = models.ForeignKey(TeamRole, on_delete=models.SET_DEFAULT, null=False, blank=False, default='عضوی از مجموعه', verbose_name='نفش فرد')
-    skill = models.ManyToManyField(Skill, blank=False, verbose_name='مهارت های فرذ')
+    skill = models.ManyToManyField(Skill, blank=False, verbose_name='مهارت های فرذ',)
     description = models.CharField(max_length=512, null=True, blank=True, verbose_name='دباره فرد')
     linkedin = models.URLField(max_length=1024, null=True, blank=True, verbose_name='آدرس لینکدین فرد')
-    image = models.ImageField(upload_to='team_member/image', null=False, blank=False)
+    image = models.ImageField(upload_to='team_member/image', null=False, blank=False, help_text='عکس حتما باید در ابعاد 325 در 244 باشه ')
     
     def __str__(self):
         return self.full_name
