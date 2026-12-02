@@ -35,6 +35,7 @@ urlpatterns = [
     path('contact/', include('contact.urls')),
     path('blogs/', include('blog.urls')),
     path('order/', include('order.urls')),
+    path('about-us/', include('about.urls')),
     
 ] + debug_toolbar_urls()
 
