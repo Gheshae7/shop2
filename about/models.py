@@ -9,7 +9,7 @@ class CompanyTimeline(BaseModel):
     
     title = models.CharField(max_length=55, null=False, blank=False, verbose_name='عنوان')
     description = models.CharField(max_length=200, null=False, blank=False, verbose_name='توضیحات')
-    data = models.CharField(max_length=11, null=False, blank=False, verbose_name='تاریخ', help_text='تاریخ رو فقط قسمت سالش رو بزار مثلا 1383 و اگر هم خواستی میتونی به صورت کامل بزاری')
+    date = models.CharField(max_length=11, null=False, blank=False, verbose_name='تاریخ', help_text='تاریخ رو فقط قسمت سالش رو بزار مثلا 1383 و اگر هم خواستی میتونی به صورت کامل بزاری')
     emoji = models.CharField(max_length=10, null=False, blank=True, verbose_name='ایموجی', help_text='این رو حتما بزار با تشکر ')
     
     
