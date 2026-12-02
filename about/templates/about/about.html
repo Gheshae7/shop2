@@ -224,6 +224,7 @@
         <div class="absolute top-[30%] left-[10%] w-[200px] h-[200px] bg-cyan-100/40 rounded-full blur-2xl"></div>
     </div>
 
+
     <!-- ===== HERO SECTION ===== -->
     <section class="hero-gradient min-h-screen flex items-center relative overflow-hidden pt-16">
         <!-- Background Blobs -->
@@ -895,98 +896,52 @@
                 </div>
 
                 <div class="space-y-8">
-                    <!-- 2015 -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 items-center">
-                        <div
-                            class="md:text-left order-2 md:order-1 p-6 glass-card rounded-2xl shadow-sm hover:shadow-md transition-shadow card-hover">
-                            <div
-                                class="inline-block bg-indigo-100 text-indigo-700 text-xs font-black px-3 py-1 rounded-full mb-3">
-                                ۱۳۹۴</div>
-                            <h3 class="text-xl font-black text-gray-900 mb-2">شروع یک رویا</h3>
-                            <p class="text-gray-500 text-sm leading-relaxed">با یک تیم ۳ نفره و یک ایده بزرگ، فروشگاه
-                                نوین را با اولین محصولات الکترونیکی راه‌اندازی کردیم.</p>
-                        </div>
-                        <div class="order-1 md:order-2 flex md:justify-start justify-center">
-                            <div
-                                class="w-16 h-16 shimmer-btn rounded-2xl flex items-center justify-center shadow-xl relative z-10">
-                                <span class="text-2xl">🚀</span>
+                    {% for item in compony_timelines  %}
+                        {% if forloop.counter|divisibleby:2 %}
+                        <!-- 2017 -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 items-center">
+                            <div class="flex md:justify-end justify-center">
+                                    <div
+                                        class="{% cycle 'w-16 h-16 shimmer-btn rounded-2xl flex items-center justify-center shadow-xl relative z-10'
+                                                'w-16 h-16 bg-purple-500 rounded-2xl flex items-center justify-center shadow-xl relative z-10'
+                                        'w-16 h-16 bg-pink-500 rounded-2xl flex items-center justify-center shadow-xl relative z-10'
+                                        'w-16 h-16 bg-green-500 rounded-2xl flex items-center justify-center shadow-xl relative z-10'
+                                        'w-16 h-16 shimmer-btn rounded-2xl flex items-center justify-center shadow-xl relative z-10' %}">
+                                        <span class="text-2xl">{{ item.emoji }}</span>
+                                    </div>
+                            </div>
+                            <div class="p-6 glass-card rounded-2xl shadow-sm hover:shadow-md transition-shadow card-hover">
+                                <div
+                                    class="inline-block bg-purple-100 text-purple-700 text-xs font-black px-3 py-1 rounded-full mb-3">
+                                    {{ item.date }}</div>
+                                <h3 class="text-xl font-black text-gray-900 mb-2">{{ item.title }}</h3>
+                                <p class="text-gray-500 text-sm leading-relaxed">{{ item.description }}</p>
                             </div>
                         </div>
-                    </div>
-
-                    <!-- 2017 -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 items-center">
-                        <div class="flex md:justify-end justify-center">
-                            <div
-                                class="w-16 h-16 bg-purple-500 rounded-2xl flex items-center justify-center shadow-xl relative z-10">
-                                <span class="text-2xl">📱</span>
+                        {% else %}
+                            <!-- 2015 -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 items-center">
+                                <div
+                                    class="md:text-left order-2 md:order-1 p-6 glass-card rounded-2xl shadow-sm hover:shadow-md transition-shadow card-hover">
+                                    <div
+                                        class="{% cycle 'inline-block bg-indigo-100 text-indigo-700 text-xs font-black px-3 py-1 rounded-full mb-3' 'inline-block bg-purple-100 text-purple-700 text-xs font-black px-3 py-1 rounded-full mb-3' '' %}">
+                                        {{ item.date }}</div>
+                                    <h3 class="text-xl font-black text-gray-900 mb-2">{{ item.title }}</h3>
+                                    <p class="text-gray-500 text-sm leading-relaxed">{{ item.description }}</p>
+                                </div>
+                                <div class="order-1 md:order-2 flex md:justify-start justify-center">
+                                    <div
+                                        class="{% cycle 'w-16 h-16 shimmer-btn rounded-2xl flex items-center justify-center shadow-xl relative z-10'
+                                                'w-16 h-16 bg-purple-500 rounded-2xl flex items-center justify-center shadow-xl relative z-10'
+                                        'w-16 h-16 bg-pink-500 rounded-2xl flex items-center justify-center shadow-xl relative z-10'
+                                        'w-16 h-16 bg-green-500 rounded-2xl flex items-center justify-center shadow-xl relative z-10'
+                                        'w-16 h-16 shimmer-btn rounded-2xl flex items-center justify-center shadow-xl relative z-10' %}">
+                                        <span class="text-2xl">{{ item.emoji }}</span>
+                                    </div>
+                                </div>
                             </div>
-                        </div>
-                        <div class="p-6 glass-card rounded-2xl shadow-sm hover:shadow-md transition-shadow card-hover">
-                            <div
-                                class="inline-block bg-purple-100 text-purple-700 text-xs font-black px-3 py-1 rounded-full mb-3">
-                                ۱۳۹۶</div>
-                            <h3 class="text-xl font-black text-gray-900 mb-2">اپلیکیشن موبایل</h3>
-                            <p class="text-gray-500 text-sm leading-relaxed">اپلیکیشن موبایل خود را راه‌اندازی کردیم و
-                                در عرض یک ماه ۱۰,۰۰۰ دانلود داشتیم.</p>
-                        </div>
-                    </div>
-
-                    <!-- 2019 -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 items-center">
-                        <div
-                            class="md:text-left order-2 md:order-1 p-6 glass-card rounded-2xl shadow-sm hover:shadow-md transition-shadow card-hover">
-                            <div
-                                class="inline-block bg-pink-100 text-pink-700 text-xs font-black px-3 py-1 rounded-full mb-3">
-                                ۱۳۹۸</div>
-                            <h3 class="text-xl font-black text-gray-900 mb-2">توسعه ملی</h3>
-                            <p class="text-gray-500 text-sm leading-relaxed">گسترش به تمامی ۳۱ استان ایران با شبکه توزیع
-                                قوی و سیستم لجستیک پیشرفته.</p>
-                        </div>
-                        <div class="order-1 md:order-2 flex md:justify-start justify-center">
-                            <div
-                                class="w-16 h-16 bg-pink-500 rounded-2xl flex items-center justify-center shadow-xl relative z-10">
-                                <span class="text-2xl">🗺️</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 2022 -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 items-center">
-                        <div class="flex md:justify-end justify-center">
-                            <div
-                                class="w-16 h-16 bg-green-500 rounded-2xl flex items-center justify-center shadow-xl relative z-10">
-                                <span class="text-2xl">🏆</span>
-                            </div>
-                        </div>
-                        <div class="p-6 glass-card rounded-2xl shadow-sm hover:shadow-md transition-shadow card-hover">
-                            <div
-                                class="inline-block bg-green-100 text-green-700 text-xs font-black px-3 py-1 rounded-full mb-3">
-                                ۱۴۰۱</div>
-                            <h3 class="text-xl font-black text-gray-900 mb-2">برند برتر ملی</h3>
-                            <p class="text-gray-500 text-sm leading-relaxed">دریافت جایزه بهترین فروشگاه آنلاین سال از
-                                وزارت صنعت و معدن ایران.</p>
-                        </div>
-                    </div>
-
-                    <!-- 2025 -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 items-center">
-                        <div
-                            class="md:text-left order-2 md:order-1 p-6 bg-gradient-to-br from-indigo-500 via-purple-600 to-pink-500 rounded-2xl shadow-xl card-hover">
-                            <div
-                                class="inline-block bg-white/20 text-white text-xs font-black px-3 py-1 rounded-full mb-3">
-                                ۱۴۰۴ - اکنون</div>
-                            <h3 class="text-xl font-black text-white mb-2">آینده‌سازی</h3>
-                            <p class="text-white/80 text-sm leading-relaxed">با هوش مصنوعی و فناوری‌های نو، تجربه خرید
-                                را متحول می‌کنیم.</p>
-                        </div>
-                        <div class="order-1 md:order-2 flex md:justify-start justify-center">
-                            <div
-                                class="w-16 h-16 shimmer-btn rounded-2xl flex items-center justify-center shadow-xl relative z-10">
-                                <span class="text-2xl">🤖</span>
-                            </div>
-                        </div>
-                    </div>
+                        {% endif %}
+                    {% endfor %}
                 </div>
             </div>
         </div>
