@@ -47,6 +47,9 @@ on category and other criteria.
         is_new_params = self.request.GET.get('is_new')
         stock_params = self.request.GET.get('stock')
         
+        # search
+        search_params = self.request.GET.get('search')
+        
         
     # region filter by
         
@@ -110,7 +113,23 @@ on category and other criteria.
             query = query.order_by('-created_at')
             
     # endregion sort by
-        
+
+
+    # region search by 
+    
+        if search_params:
+            query = query.filter(Q(brand__name__icontains=search_params) |
+                Q(brand__url_name__icontains=search_params) |
+                Q(category__name__icontains=search_params) |
+                Q(category__url_name__icontains=search_params) |
+                Q(category__parent__name__icontains=search_params) |
+                Q(category__parent__url_name__icontains=search_params) |
+                Q(tag__name__icontains=search_params) |
+                Q(tag__name__icontains=search_params) |
+                Q(name__icontains=search_params)
+            )
+    
+    # endregion search by 
         
         return query
     

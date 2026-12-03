@@ -90,18 +90,11 @@
                             <div class="p-4 border-b border-[#E7EAF0]">
                                 <p class="text-[12px] text-[#67788E] mb-3">جستجوی سریع</p>
                                 <div class="flex flex-wrap gap-2">
-                                    <a href="#"
-                                        class="text-[11px] bg-[#F3F4F6] hover:bg-[#6294ff] hover:text-white text-[#67788E] px-3 py-1.5 rounded-full transition-colors">💻
-                                        لپتاپ</a>
-                                    <a href="#"
-                                        class="text-[11px] bg-[#F3F4F6] hover:bg-[#6294ff] hover:text-white text-[#67788E] px-3 py-1.5 rounded-full transition-colors">📱
-                                        موبایل</a>
-                                    <a href="#"
-                                        class="text-[11px] bg-[#F3F4F6] hover:bg-[#6294ff] hover:text-white text-[#67788E] px-3 py-1.5 rounded-full transition-colors">📖
-                                        رمان</a>
-                                    <a href="#"
-                                        class="text-[11px] bg-[#F3F4F6] hover:bg-[#6294ff] hover:text-white text-[#67788E] px-3 py-1.5 rounded-full transition-colors">🧒
-                                        کودک</a>
+                                    {% for item in quick_searches %}
+                                    <a href="{% url "product:products_page" %}?search={{ item.title }}"
+                                        class="text-[11px] bg-[#F3F4F6] hover:bg-[#6294ff] hover:text-white text-[#67788E] px-3 py-1.5 rounded-full transition-colors">{{ item.emoji }}
+                                        {{ item.title }}</a>
+                                    {% endfor %}
                                 </div>
                             </div>
 

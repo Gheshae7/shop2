@@ -1,7 +1,7 @@
 from django import template
 from product.models import Category
 from django.db.models import Prefetch, Subquery, OuterRef, Count
-from site_settings.models import FooterBox, SiteSettings
+from site_settings.models import FooterBox, SiteSettings, QuickSearch
 from django.conf import settings
 from django.utils import timezone
 from datetime import timedelta
@@ -47,6 +47,7 @@ def header_base(request):
             ).values('logo', 'phone', 'address', 'youtube_channel', 'linkedin_channel', 'instagram_channel', 'telegram_channel').first(),
             'MEDIA_URL': settings.MEDIA_URL,
             'total_order_item':  totals['items_count'],
+            'quick_searches': QuickSearch.objects.filter(is_active=True).order_by('-priority'),
         }
     return {
         'request': request,
@@ -64,6 +65,7 @@ def header_base(request):
             is_active=True
         ).values('logo', 'phone', 'address', 'youtube_channel', 'linkedin_channel', 'instagram_channel', 'telegram_channel').first(),
         'MEDIA_URL': settings.MEDIA_URL,
+        'quick_searches': QuickSearch.objects.filter(is_active=True).order_by('-priority'),
     }
 
 
