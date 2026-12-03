@@ -298,4 +298,28 @@ class ProductView(BaseModel):
         db_table = 'product_views'
         db_table_comment = 'This table is for counting the number of views for a product.'
         ordering = ['is_active']
-        
+
+
+class RecentSearch(BaseModel):
+    """This model is for the users' recent searches."""
+    
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name="recent_searches",
+    )
+
+    query = models.CharField(
+        null=False,
+        blank=False,
+        max_length=255,
+        verbose_name="عبارت جستجو",
+    )
+
+    class Meta:
+        db_table = 'recent_searches'
+        db_table_comment = "This table is for the users' recent searches."
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return f"{self.user} - {self.query}"

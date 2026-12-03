@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Category, Brand, Product, ProductSpecification, Attribute, AttributeValue, ProductVariant, ProductsImages, Tag, SpecificationCategory, ProductDeliveryInfo, Comment, Banner, ProductView, CommentReaction
+from .models import Category, Brand, Product, ProductSpecification, Attribute, AttributeValue, ProductVariant, ProductsImages, Tag, SpecificationCategory, ProductDeliveryInfo, Comment, Banner, ProductView, CommentReaction, RecentSearch
 from django_summernote.admin import SummernoteModelAdmin
 
 
@@ -316,4 +316,32 @@ class CommentReactionAdmin(admin.ModelAdmin):
         "is_active",
         "reaction",
     )
-    
+   
+   
+@admin.register(RecentSearch)
+class RecentSearchAdmin(admin.ModelAdmin):
+    list_display = (
+        "user",
+        "query",
+        "is_active",
+        "created_at",
+        "updated_at",
+    )
+    list_filter = (
+        "created_at",
+        "updated_at",
+        "is_active",
+    )
+    readonly_fields = (
+        "updated_at",
+        "created_at",
+    )
+    date_hierarchy = "created_at"
+    search_fields = (
+        "is_active",
+        "query",
+        "user",
+    )
+    list_editable = (
+        "is_active",
+    )
