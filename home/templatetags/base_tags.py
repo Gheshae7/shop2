@@ -28,7 +28,7 @@ def header_base(request):
             is_active=True,
         ).aggregate(
             items_count=Count('id'),
-        )
+        ) 
 
         return {
             'request': request,

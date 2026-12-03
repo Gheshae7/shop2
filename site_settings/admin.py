@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import FooterBox, FooterLink, SiteSettings, QuestionAnswer, Feature, Ticker, HeroSection, SpecialOffer
+from .models import FooterBox, FooterLink, SiteSettings, QuestionAnswer, Feature, Ticker, HeroSection, SpecialOffer, QuickSearch
 # Register your models here.
 
 
@@ -187,3 +187,35 @@ class SpecialOfferAdmin(admin.ModelAdmin):
         "is_active",
     )
     
+
+@admin.register(QuickSearch)
+class QuickSearchAdmin(admin.ModelAdmin):
+    list_display = (
+        "title",
+        "priority",
+        "emoji",
+        "is_active",
+        "updated_at",
+        "created_at",
+    )
+    list_filter = (
+        "created_at",
+        "updated_at",
+        "is_active",
+        "priority",
+    )
+    readonly_fields = (
+        "updated_at",
+        "created_at",
+    )
+    date_hierarchy = "created_at"
+    search_fields = (
+        "is_active",
+        "priority",
+        "title",
+    )
+    list_editable = (
+        "is_active",
+        "priority",
+        "emoji",
+    )

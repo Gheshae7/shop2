@@ -170,3 +170,20 @@ class SpecialOffer(BaseModel):
         ordering = ['is_active', 'updated_at']
         db_table = 'special_offers'
         db_table_comment = 'This class is for special_offers index page.'
+
+
+class QuickSearch(BaseModel):
+    """This model is for quick searches, and the site admin can manage its contents."""
+    
+    title = models.CharField(max_length=100, null=False, blank=False, verbose_name='عنوان', help_text='هر چیزی که اینجا بنویسی داخل url هم همین نوشته میشه برای جستجو')
+    priority = models.PositiveSmallIntegerField(null=False, blank=False, default=0, verbose_name='ترتیب نمایش ', help_text='اگر ترتیب نمایش رو وارد نکنید به صورت خودکار 0 انتخاب می شود ترتیب نمایش هر چقدر بالاتر باشد الویت آن بیشتر می باشد ')
+    emoji = models.CharField(max_length=10, null=False, blank=False, verbose_name='ایموجی', help_text='این قسمت رو حتما بزار ادمین سایت')
+    
+    def __str__(self):
+        return self.title
+    
+    class Meta:
+        db_table = 'quick_searches'
+        db_table_comment = 'This table is for quick searches, and the site admin can manage its contents.'
+        ordering = ['is_active']
+        
