@@ -1,5 +1,5 @@
 from django import template
-from product.models import Category
+from product.models import Category, RecentSearch
 from django.db.models import Prefetch, Subquery, OuterRef, Count
 from site_settings.models import FooterBox, SiteSettings, QuickSearch
 from django.conf import settings
@@ -48,6 +48,7 @@ def header_base(request):
             'MEDIA_URL': settings.MEDIA_URL,
             'total_order_item':  totals['items_count'],
             'quick_searches': QuickSearch.objects.filter(is_active=True).order_by('-priority'),
+            'recent_searches': RecentSearch.objects.filter(is_active=True, user=request.user).order_by('-created_at')[:4],
         }
     return {
         'request': request,

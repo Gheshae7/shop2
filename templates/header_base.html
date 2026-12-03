@@ -101,17 +101,19 @@
                             <!-- Recent Searches -->
                             <div class="p-4">
                                 <p class="text-[12px] text-[#67788E] mb-2">جستجوهای اخیر</p>
-                                <template x-for="term in recentSearches" :key="term">
-                                    <a href="#"
-                                        class="flex items-center gap-2 py-2 hover:bg-[#F9FAFB] px-2 rounded-lg transition-colors">
-                                        <svg class="w-4 h-4 text-[#ACB8C4]" fill="none" stroke="currentColor"
-                                            viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                        </svg>
-                                        <span class="text-[13px] text-[#384656]" x-text="term"></span>
-                                    </a>
-                                </template>
+                                    {% if request.user.is_authenticated %}
+                                        {% for recent in recent_searches %}
+                                             <a href="{% url "product:products_page" %}?search={{ recent.query }}"
+                                                class="flex items-center gap-2 py-2 hover:bg-[#F9FAFB] px-2 rounded-lg transition-colors">
+                                                <svg class="w-4 h-4 text-[#ACB8C4]" fill="none" stroke="currentColor"
+                                                    viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                        d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                </svg>
+                                                <span class="text-[13px] text-[#384656]">{{ recent.query }}</span>
+                                            </a>
+                                        {% endfor %}
+                                    {% endif %}
                             </div>
                         </div>
                     </div>
