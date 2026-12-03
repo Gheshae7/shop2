@@ -1242,7 +1242,6 @@
 
             <!-- Swiper -->
             <div x-data="{
-            brands: ['Samsung', 'Apple', 'LG', 'Sony', 'Philips', 'Bosch', 'Xiaomi', 'Huawei', 'ASUS', 'Dell', 'HP', 'Canon']
         }" data-swiper='{ 
             "loop": true, 
             "autoplay": { "delay": 1000, "disableOnInteraction": false }, 
@@ -1256,14 +1255,14 @@
             } 
         }' class="swiper partners-swiper">
                 <div class="swiper-wrapper pb-12">
-                    <template x-for="brand in brands" :key="brand">
+                    {% for brand in brands %}
                         <div class="swiper-slide">
                             <div
                                 class="px-8 py-5 bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-lg hover:border-indigo-200 transition-all duration-300 flex items-center justify-center min-h-20">
-                                <span class="font-black text-gray-700 text-sm whitespace-nowrap" x-text="brand"></span>
+                                <span class="font-black text-gray-700 text-sm whitespace-nowrap">{{ brand.name }}</span>
                             </div>
                         </div>
-                    </template>
+                    {% endfor %}
                 </div>
             </div>
         </div>
