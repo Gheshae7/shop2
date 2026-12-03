@@ -1,7 +1,7 @@
 from django.shortcuts import render
 from django.views.generic.list import ListView
 from django.views.generic.detail import DetailView
-from .models import Product, ProductsImages, Category, ProductVariant, AttributeValue, Tag, SpecificationCategory, ProductSpecification, ProductDeliveryInfo, Comment, Banner, ProductView, CommentReaction
+from .models import Product, ProductsImages, Category, ProductVariant, AttributeValue, Tag, SpecificationCategory, ProductSpecification, ProductDeliveryInfo, Comment, Banner, ProductView, CommentReaction, RecentSearch
 from site_settings.models import Feature
 from site_settings.models import QuestionAnswer
 from django.db.models import Prefetch, Max, Min, Sum, Count, Avg, Subquery, OuterRef, Q, Exists
@@ -118,6 +118,10 @@ on category and other criteria.
     # region search by 
     
         if search_params:
+            if self.request.user.is_authenticated:
+                current_recent_search = RecentSearch.objects.filter(query=search_params, user=self.request.user).first()
+                if current_recent_search is None:
+                    RecentSearch.objects.create(query=search_params, user=self.request.user)
             query = query.filter(Q(brand__name__icontains=search_params) |
                 Q(brand__url_name__icontains=search_params) |
                 Q(category__name__icontains=search_params) |
