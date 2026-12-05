@@ -115,13 +115,13 @@ def add_comment_blog(request):
                 BlogComment.objects.create(blog_id=data.get('blog_id'), text=data.get('text'), rating=data.get('rating'), name=data.get('name'), author_id=request.user.id, is_active=False)
                 return JsonResponse({
                     'icon': 'success',
-                    'title': 'از نظر شما ممنونیم پس از بررسی نظر شما نمایش داده می شود.'
+                    'message': 'از نظر شما ممنونیم پس از بررسی نظر شما نمایش داده می شود.'
                 })
             else:
                 BlogComment.objects.create(blog_id=data.get('blog_id'), text=data.get('text'), rating=data.get('rating'), name=data.get('name'), is_active=False)
                 return JsonResponse({
                     'icon': 'success',
-                    'title': 'از نظر شما ممنونیم پس از بررسی نظر شما نمایش داده می شود.'
+                    'message': 'از نظر شما ممنونیم پس از بررسی نظر شما نمایش داده می شود.'
                 })
                 
                 
@@ -134,13 +134,13 @@ def add_comment_blog_react(request):
                 BlogComment.objects.create(blog_id=data.get('blog_id'), parent_id=data.get('parent_id'), text=data.get('text'), author_id=request.user.id, is_active=False)
                 return JsonResponse({
                     'icon': 'success',
-                    'title': 'از نظر شما ممنونیم پس از بررسی نظر شما نمایش داده می شود.'
+                    'message': 'از نظر شما ممنونیم پس از بررسی نظر شما نمایش داده می شود.'
                 })
             else:
                 BlogComment.objects.create(blog_id=data.get('blog_id'), parent_id=data.get('parent_id'), text=data.get('text'), is_active=False)
                 return JsonResponse({
                     'icon': 'success',
-                    'title': 'از نظر شما ممنونیم پس از بررسی نظر شما نمایش داده می شود.'
+                    'message': 'از نظر شما ممنونیم پس از بررسی نظر شما نمایش داده می شود.'
                 })
                 
                 
@@ -166,7 +166,7 @@ def like_comment(request):
         else:
             return JsonResponse({
                 'icon': 'error',
-                'title': 'ابتدا باید وارد حساب کاربری خود شوید'
+                'message': 'ابتدا باید وارد حساب کاربری خود شوید'
             })
     else:
         pass

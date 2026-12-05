@@ -1260,22 +1260,31 @@
                             return response.json();
                         })
                         .then(function(data) {
-                            Swal.fire({
-                            position: "top-start",
-                            icon: data.icon,
-                            title: data.message,
-                            showConfirmButton: false,
-                            timer: 3500,
-                            });
+                            Toastify({
+                                text: data.message,
+                                duration: 3500,
+                                gravity: "top",
+                                position: "right",
+                                close: true,
+                                stopOnFocus: true,
+                                backgroundColor: data.icon === 'success' ? '#00920c' :
+                                                data.icon === 'info' ? '#0081cc' :
+                                                data.icon === 'warning' ? '#ce7e15' :
+                                                data.icon === 'error' ? '#c50000' : '#333333',
+                            }).showToast();
                         });
                     } else {
-                        Swal.fire({
-                        position: "top-start",
-                        icon: "warning",
-                        title: "لطفا مشخصات و تعداد محصول را انتخاب کنید",
-                        showConfirmButton: false,
-                        timer: 3500,
-                        });
+                        Toastify({
+                            text: "لطفا مشخصات و تعداد محصول را انتخاب کنید",
+                            duration: 3500,
+                            close: true,
+                            gravity: "top",
+                            position: "right",
+                            stopOnFocus: true,
+                            style: {
+                                background: "#c50000",
+                            },
+                            }).showToast();
                     }
                 },
 
@@ -1300,13 +1309,17 @@
 
                 submitComment(product_id) {
                     if (!this.newReview.name || !this.newReview.text || !this.newReview.rating || !this.newReview.title) {
-                        Swal.fire({
-                        position: "top-start",
-                        icon: "warning",
-                        title: "لطفا تمام قسمت ها رو پر کنید",
-                        showConfirmButton: false,
-                        timer: 3500,
-                        });
+                        Toastify({
+                            text: "لطفا تمام قسمت ها رو پر کنید",
+                            duration: 3500,
+                            close: true,
+                            gravity: "top",
+                            position: "right",
+                            stopOnFocus: true,
+                            style: {
+                                background: "#ce7e15",
+                            },
+                            }).showToast();
                         return;
                     }
 
@@ -1329,13 +1342,20 @@
                     .then(json => {
                         this.newReview = { name: '', title: '', text: '', rating: 0 };
                         this.reviewFormOpen = false;
-                        Swal.fire({
-                        position: "top-start",
-                        icon: json.icon,
-                        title: json.title,
-                        showConfirmButton: false,
-                        timer: 3500,
-                        });
+                        Toastify({
+                            text: json.message,
+                            duration: 3500,
+                            gravity: "top",
+                            position: "right",
+                            close: true,
+                            stopOnFocus: true,
+                            backgroundColor: json.icon === 'success' ? '#00920c' :
+                                            json.icon === 'info' ? '#0081cc' :
+                                            json.icon === 'warning' ? '#ce7e15' :
+                                            json.icon === 'error' ? '#c50000' : '#333333',
+                        }).showToast();
+
+
                     });
                 },
 
@@ -1356,13 +1376,18 @@
                     .then(res => res.json())
                     .then(json => {
                         if (json.icon && json.title) {
-                            Swal.fire({
-                            position: "top-start",
-                            icon: json.icon,
-                            title: json.title,
-                            showConfirmButton: false,
-                            timer: 3500,
-                            });
+                            Toastify({
+                                text: json.message,
+                                duration: 3500,
+                                gravity: "top",
+                                position: "right",
+                                close: true,
+                                stopOnFocus: true,
+                                backgroundColor: json.icon === 'success' ? '#00920c' :
+                                                json.icon === 'info' ? '#0081cc' :
+                                                json.icon === 'warning' ? '#ce7e15' :
+                                                json.icon === 'error' ? '#c50000' : '#333333',
+                            }).showToast();
                         }
                         else if (json.action && (json.id || json.id_0 || json.id_1)) {
                             if (json.action == 'plus') {

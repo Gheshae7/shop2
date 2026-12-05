@@ -185,8 +185,7 @@ class OrderView(View):
                 context
             )
         
-        
-        
+               
 def add_order_item(request, data, order: None):
     product_variant = ProductVariant.objects.filter(
     product_id=data.get('product_id'),

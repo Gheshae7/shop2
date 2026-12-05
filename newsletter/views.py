@@ -14,10 +14,10 @@ def add_email_to_newsletter(request):
         if created:
             return JsonResponse({
                 'icon': 'success',
-                'title': 'ایمیل شما برای عضویت در خبرنامه ثبت شد'
+                'message': 'ایمیل شما برای عضویت در خبرنامه ثبت شد'
             })
         else:
             return JsonResponse({
                 'icon': 'info',
-                'title': 'ایمیل شما قبلا ثبت شده است'
+                'message': 'ایمیل شما قبلا ثبت شده است'
             })

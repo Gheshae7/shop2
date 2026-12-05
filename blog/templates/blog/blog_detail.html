@@ -1330,13 +1330,18 @@
           //};
 
             if (!this.newComment.name || !this.newComment.text || !this.newComment.rating) {
-              Swal.fire({
-              position: "top-start",
-              icon: "warning",
-              title: "لطفا تمام قسمت ها رو پر کنید",
-              showConfirmButton: false,
-              timer: 3500,
-              });
+              Toastify({
+                  text: "لطفا تمام قسمت ها رو پر کنید",
+                  duration: 3500,
+                  close: true,
+                  gravity: "top",
+                  position: "right",
+                  stopOnFocus: true,
+                  style: {
+                      background: "#ce7e15",
+                  },
+                  }).showToast();
+
               return;
             }
 
@@ -1358,13 +1363,18 @@
             .then(json => {
                 this.newComment = { name: '', email: '', text: '', rating: 0 };
                 //this.reviewFormOpen = false;
-                Swal.fire({
-                position: "top-start",
-                icon: json.icon,
-                title: json.title,
-                showConfirmButton: false,
-                timer: 3500,
-                });
+                Toastify({
+                    text: json.message,
+                    duration: 3500,
+                    gravity: "top",
+                    position: "right",
+                    close: true,
+                    stopOnFocus: true,
+                    backgroundColor: json.icon === 'success' ? '#00920c' :
+                                    json.icon === 'info' ? '#0081cc' :
+                                    json.icon === 'warning' ? '#ce7e15' :
+                                    json.icon === 'error' ? '#c50000' : '#333333',
+                }).showToast();
             });
           //this.comments.unshift(c);
           //this.newComment = { name: '', email: '', text: '', rating: 0, notify: false };
@@ -1388,14 +1398,19 @@
           })
           .then(res => res.json())
           .then(json => {
-              if (json.icon && json.title) {
-                  Swal.fire({
-                  position: "top-start",
-                  icon: json.icon,
-                  title: json.title,
-                  showConfirmButton: false,
-                  timer: 3500,
-                  });
+              if (json.icon && json.message) {
+                Toastify({
+                    text: json.message,
+                    duration: 3500,
+                    gravity: "top",
+                    position: "right",
+                    close: true,
+                    stopOnFocus: true,
+                    backgroundColor: json.icon === 'success' ? '#00920c' :
+                                    json.icon === 'info' ? '#0081cc' :
+                                    json.icon === 'warning' ? '#ce7e15' :
+                                    json.icon === 'error' ? '#c50000' : '#333333',
+                }).showToast();
               }
               else if (json.action && json.id) {
                   if (json.action == 'plus' && json.author == 'true') {
@@ -1429,13 +1444,15 @@
           //this.pushToast('پاسخ ثبت شد', 'success');
 
             if (!this.replyText) {
-              Swal.fire({
-              position: "top-start",
-              icon: "warning",
-              title: "لطفا تمام قسمت ها رو پر کنید",
-              showConfirmButton: false,
-              timer: 3500,
-              });
+              Toastify({
+                  text: "لطفا تمام قسمت ها رو پر کنید",
+                  duration: 3500,
+                  gravity: "top",
+                  position: "right",
+                  close: true,
+                  stopOnFocus: true,
+                  backgroundColor: '#ce7e15',
+              }).showToast();
               return;
             }
 
@@ -1455,13 +1472,18 @@
             .then(res => res.json())
             .then(json => {
                 this.replyingTo = null;
-                Swal.fire({
-                position: "top-start",
-                icon: json.icon,
-                title: json.title,
-                showConfirmButton: false,
-                timer: 3500,
-                });
+                  Toastify({
+                      text: json.message,
+                      duration: 3500,
+                      gravity: "top",
+                      position: "right",
+                      close: true,
+                      stopOnFocus: true,
+                      backgroundColor: json.icon === 'success' ? '#00920c' :
+                                      json.icon === 'info' ? '#0081cc' :
+                                      json.icon === 'warning' ? '#ce7e15' :
+                                      json.icon === 'error' ? '#c50000' : '#333333',
+                  }).showToast();
             });
         },
 

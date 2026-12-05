@@ -233,13 +233,13 @@ def add_comment_product(request):
                 Comment.objects.create(product_id=data.get('product_id'), title=data.get('title'), text=data.get('text'), rating=data.get('rating'), name=data.get('name'), author_id=request.user.id, is_active=False)
                 return JsonResponse({
                     'icon': 'success',
-                    'title': 'از نظر شما ممنونیم پس از بررسی نظر شما نمایش داده می شود.'
+                    'message': 'از نظر شما ممنونیم پس از بررسی نظر شما نمایش داده می شود.'
                 })
             else:
                 Comment.objects.create(product_id=data.get('product_id'), title=data.get('title'), text=data.get('text'), rating=data.get('rating'), name=data.get('name'), is_active=False)
                 return JsonResponse({
                     'icon': 'success',
-                    'title': 'از نظر شما ممنونیم پس از بررسی نظر شما نمایش داده می شود.'
+                    'message': 'از نظر شما ممنونیم پس از بررسی نظر شما نمایش داده می شود.'
                 })
   
   
@@ -296,6 +296,6 @@ def like_dislike_comments(request):
         else:
             return JsonResponse({
                 'icon': 'error',
-                'title': 'برای لایک و دیسلاک باید وارد حساب کاربری خود شده باشید'
+                'message': 'برای لایک و دیسلاک باید وارد حساب کاربری خود شده باشید'
             })   
   

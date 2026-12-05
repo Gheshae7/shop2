@@ -56,7 +56,7 @@ def login_account(request: HttpRequest) -> HttpResponseRedirect:
                 else:
                     # User not found
                     messages.error(request, 'کاربری با این مشخصات یافت نشد')
-                    return redirect(reverse('home:home_page'))
+                    return redirect(reverse('account:login_register_page'))
 
             # Any error
             except User.DoesNotExist:
@@ -86,7 +86,7 @@ def register_account(request: HttpRequest) -> HttpResponseRedirect:
                     new_user.set_password(password)
                     new_user.save(update_fields=['password'])
                     # Send an email to the user to activate their account.
-                    send_email.apply_async(args=['فعالسازی حساب کاربری', new_user.email, {'email_active_code': new_user.email_active_code}, 'account/emails/activate_account.html'])
+                    # send_email.apply_async(args=['فعالسازی حساب کاربری', new_user.email, {'email_active_code': new_user.email_active_code}, 'account/emails/activate_account.html'])
                     messages.success(request, 'حساب کاربری با موفقیت ساخته شد. جهت فعالسازی حساب کاربری خود به بخش صندوق دریافت ایمیل خود مراجعه کنید')
                     return redirect(request.META.get('HTTP_REFERER') or reverse('account:login_register_page'))
                 else:

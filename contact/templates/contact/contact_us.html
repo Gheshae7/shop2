@@ -52,16 +52,21 @@
 
 <!-- Messages -->
 {% if messages %}
-<script src="{% static 'assets/js/sweetalert2.min.js' %}"></script>
+    <script src="{% static "assets/js/toastify.min.js" %}"></script>
 <script>
     {% for message in messages %}
-        Swal.fire({
-            position: "top-start",
-            icon: "{{ message.tags }}",
-            title: "{{ message|escapejs }}",
-            showConfirmButton: false,
-            timer: 3500
-        });
+        Toastify({
+        text: '{{ message|escapejs }}',
+        duration: 3500,
+        gravity: "top",
+        position: "right",
+        close: true,
+        stopOnFocus: true,
+        backgroundColor: '{{ message.tags }}' === 'success' ? '#00920c' :
+                            '{{ message.tags }}' === 'info' ? '#0081cc' :
+                            '{{ message.tags }}' === 'warning' ? '#ce7e15' :
+                            '{{ message.tags }}' === 'error' ? '#c50000' : '#333333',
+        }).showToast();
     {% endfor %}
 </script>
 {% endif %}

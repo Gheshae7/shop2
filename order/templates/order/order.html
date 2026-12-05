@@ -939,14 +939,16 @@
                         history.replaceState({}, '', '{% url "order:order_page" %}');
                     } else {
                         // پاسخ JSON
-                        if (data.success === 'false') {
-                            Swal.fire({
-                                position: "top-start",
-                                icon: "error",
-                                title: "بیشتر از این مقدار نمیتونی",
-                                showConfirmButton: false,
-                                timer: 3500,
-                            });
+                        if (data.success == 'false') {
+                            Toastify({
+                                text: "بیشتر از این مقدار نمیتونی",
+                                duration: 3500,
+                                gravity: "top",
+                                position: "right",
+                                close: true,
+                                stopOnFocus: true,
+                                backgroundColor: '#c50000',
+                            }).showToast();
                         }
                     }
                 })
@@ -989,13 +991,15 @@
                     } else {
                         // پاسخ JSON
                         if (data.success === 'false') {
-                            Swal.fire({
-                                position: "top-start",
-                                icon: "error",
-                                title: "کمتر از این مقدار دیگه باید محصول رو حذف کنی",
-                                showConfirmButton: false,
-                                timer: 3500,
-                            });
+                            Toastify({
+                                text: "کمتر از این مقدار دیگه باید محصول رو حذف کنی",
+                                duration: 3500,
+                                gravity: "top",
+                                position: "right",
+                                close: true,
+                                stopOnFocus: true,
+                                backgroundColor: '#c50000',
+                            }).showToast();
                         }
                     }
                 })
