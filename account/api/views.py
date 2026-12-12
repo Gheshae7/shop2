@@ -1,0 +1,28 @@
+from rest_framework.response import Response
+from rest_framework.authentication import TokenAuthentication
+from rest_framework import status
+from rest_framework.views import APIView
+from .serializers import UserSerializer
+from account.models import User
+from django.db.models import Q
+from rest_framework.authtoken.models import Token
+from account.tasks.send_emails import send_email
+
+
+class RegisterAccountAPIView(APIView):
+    def post(self, request):
+        try:
+            current_user = User.objects.get(Q(email=request.data.get('email')) | Q(email=request.data.get('username')))
+            return Response(data={'user': f"is Exists {current_user.username} {current_user.email}"})
+        except:
+            user_serializer = UserSerializer(data=request.data)
+            if user_serializer.is_valid():
+                user =  user_serializer.save()
+                token, created = Token.objects.get_or_create(user=user)
+                # send_email.apply_async(args=['فعالسازی حساب کاربری', user.email, {'email_active_code': user.email_active_code}, 'account/emails/activate_account.html'])
+                return Response({
+                    "message": "حساب کاربری با موفقیت ساخته شد. برای فعالسازی حساب ایمیل خود را چک کنید.",
+                    "token": token.key,
+                    "user": user_serializer.data
+                }, status=status.HTTP_201_CREATED)
+            return Response(user_serializer.errors)
