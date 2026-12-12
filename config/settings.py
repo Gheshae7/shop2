@@ -55,6 +55,8 @@ INSTALLED_APPS = [
     "django_jalali",
     "debug_toolbar",
     "django_summernote",
+    "rest_framework",
+    "rest_framework.authtoken",
 	# apps
 	"home",
     "account",
@@ -205,3 +207,9 @@ INTERNAL_IPS = [
     "127.0.0.1",
     # ...
 ]
+
+
+DJANGO_REST_FRAMEWORK = {
+    "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
+    "PAGE_SIZE": 1,
+}

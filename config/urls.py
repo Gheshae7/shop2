@@ -41,3 +41,9 @@ urlpatterns = [
 
 urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+
+from rest_framework.authtoken import views
+urlpatterns += [
+    path('get-token/', views.obtain_auth_token, name='get_token'),
+]
