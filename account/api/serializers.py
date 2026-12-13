@@ -79,7 +79,6 @@ class UserProfileSerializer(serializers.ModelSerializer):
     from rest_framework import serializers
 
 
-
 class ChangePasswordSerializer(serializers.Serializer):
     current_password = serializers.CharField(write_only=True)
     new_password = serializers.CharField(write_only=True)
@@ -107,3 +106,38 @@ class ChangePasswordSerializer(serializers.Serializer):
             })
 
         return attrs    
+
+
+class ForgetPasswordSerializer(serializers.Serializer):
+    email = serializers.EmailField(write_only=True)
+    
+    
+    def validate(self, attrs):
+        user = User.objects.filter(email=attrs['email']).first()
+        if not user:
+            raise serializers.ValidationError({
+                'email': 'اگر کاربری وجود داشته باشد برای آن ایمیل بازیابی کلمه عبور ارسال می کنیم'
+            })
+        attrs['user'] = user
+        return attrs
+    
+
+class ResetPasswordSerializer(serializers.Serializer):
+    new_password = serializers.CharField(write_only=True)
+    confirm_password = serializers.CharField(write_only=True)
+    
+
+    def validate(self, attrs):
+        if attrs['new_password'] != attrs['confirm_password']:
+            raise serializers.ValidationError({
+                'confirm_password': 'رمز عبور جدید و تکرار آن یکسان نیستند.'
+            })
+
+        try:
+            validate_password(attrs['new_password'])
+        except ValidationError as error:
+            raise serializers.ValidationError({
+                'new_password': error.messages
+            })
+
+        return attrs
