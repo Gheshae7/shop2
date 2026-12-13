@@ -57,6 +57,7 @@ INSTALLED_APPS = [
     "django_summernote",
     "rest_framework",
     "rest_framework.authtoken",
+    "drf_spectacular",
 	# apps
 	"home",
     "account",
@@ -209,7 +210,19 @@ INTERNAL_IPS = [
 ]
 
 
-DJANGO_REST_FRAMEWORK = {
+# DRF settings
+REST_FRAMEWORK = {
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 1,
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+}
+
+
+# drf-spectacular settings
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'Your Project API',
+    'DESCRIPTION': 'Your project description',
+    'VERSION': '1.0.0',
+    'SERVE_INCLUDE_SCHEMA': False,
+    # OTHER SETTINGS
 }
