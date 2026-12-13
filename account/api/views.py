@@ -12,6 +12,8 @@ from rest_framework.permissions import IsAuthenticated
 
 
 class RegisterAccountAPIView(APIView):
+    serializer_class = UserSerializer
+    
     def post(self, request):
         try:
             current_user = User.objects.get(Q(email=request.data.get('email')) | Q(email=request.data.get('username')))
@@ -31,8 +33,24 @@ class RegisterAccountAPIView(APIView):
         
 
 class ProfileAccountAPIView(APIView):
+    serializer_class = UserProfileSerializer
     authentication_classes = (TokenAuthentication,)
     permission_classes = (IsAuthenticated,)
+    
     def post(self, request):
         profile_serializer = UserProfileSerializer(request.user, context={'request': request})
         return Response(data=profile_serializer.data, status=status.HTTP_200_OK)
+
+
+class ProfileUpdateAccountAPIView(APIView):
+    serializer_class = UserProfileSerializer
+    authentication_classes = (TokenAuthentication,)
+    permission_classes = (IsAuthenticated,)
+    
+    def put(self, request):
+        profile_serializer = UserProfileSerializer(data=request.data, instance=request.user, partial=True)
+        if profile_serializer.is_valid():
+            profile_serializer.save()
+            return Response(data=profile_serializer.data, status=status.HTTP_200_OK)
+        return Response(data=profile_serializer.errors)
+        

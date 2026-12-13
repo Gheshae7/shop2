@@ -24,6 +24,7 @@ class UserProfileSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         exclude = ('last_login', 'password', 'is_superuser', 'is_staff', 'email_active_code', 'groups', 'user_permissions')
+        read_only_fields = ('email', 'date_joined')
         
     def get_avatar(self, obj):
         avatar_url = obj.avatar.url if obj.avatar else None
@@ -31,4 +32,30 @@ class UserProfileSerializer(serializers.ModelSerializer):
             request = self.context.get('request')
             return request.build_absolute_uri(avatar_url)
         return None
+    
+    
+    def validate_username(self, value):
+        users = User.objects.filter(username=value)
+
+        if self.instance:
+            users = users.exclude(pk=self.instance.pk)
+
+        if users.exists():
+            raise serializers.ValidationError(
+                'این نام کاربری قبلاً استفاده شده است.'
+            )
+        return value
+    
+    
+    def validate_email(self, value):
+        users = User.objects.filter(email=value)
+
+        if self.instance:
+            users = users.exclude(pk=self.instance.pk)
+
+        if users.exists():
+            raise serializers.ValidationError(
+                'این ایمیل قبلا استفاده شده است.'
+            )
+        return value
         
