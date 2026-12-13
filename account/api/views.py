@@ -2,13 +2,14 @@ from rest_framework.response import Response
 from rest_framework.authentication import TokenAuthentication
 from rest_framework import status
 from rest_framework.views import APIView
-from .serializers import UserSerializer, UserProfileSerializer
+from .serializers import UserSerializer, UserProfileSerializer, ChangePasswordSerializer
 from account.models import User
 from django.db.models import Q
 from rest_framework.authtoken.models import Token
 from account.tasks.send_emails import send_email
 from rest_framework.authentication import TokenAuthentication
 from rest_framework.permissions import IsAuthenticated
+from django.db import transaction
 
 
 class RegisterAccountAPIView(APIView):
@@ -54,3 +55,22 @@ class ProfileUpdateAccountAPIView(APIView):
             return Response(data=profile_serializer.data, status=status.HTTP_200_OK)
         return Response(data=profile_serializer.errors)
         
+
+class ChangePasswordAccountAPIView(APIView):
+    authentication_classes = (TokenAuthentication,)
+    permission_classes = (IsAuthenticated,)
+    serializer_class = ChangePasswordSerializer
+
+    def put(self, request):
+        serializer = ChangePasswordSerializer(data=request.data, context={'request': request})
+        serializer.is_valid(raise_exception=True)
+        user = request.user
+        new_password = serializer.validated_data['new_password']
+        with transaction.atomic():
+            user.set_password(new_password)
+            user.save()
+            user.auth_token.delete()
+            new_token = Token.objects.create(user=user)
+        return Response(data={'message': 'رمز عبور با موفقیت تغییر کرد.', 'token': new_token.key},
+            status=status.HTTP_200_OK
+        )

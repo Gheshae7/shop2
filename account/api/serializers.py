@@ -1,5 +1,7 @@
 from rest_framework import serializers
 from account.models import User
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
 
 
 class UserSerializer(serializers.ModelSerializer):
@@ -59,3 +61,49 @@ class UserProfileSerializer(serializers.ModelSerializer):
             )
         return value
         
+        
+# class ChangePasswordSerializer(serializers.ModelSerializer):
+#     class Meta:
+#         model = User
+#         fields = ('password', 'confirm_password')     
+#     confirm_password = serializers.CharField(max_length=512, write_only=True)
+    
+    
+#     def validate_confirm_password(self, value):
+#         if self.validated_data.get('password') == value:
+#             return True
+#         return serializers.ValidationError('رمز عبور و تکرار رمز عبور با هم یکی نمی باشند')
+    
+    
+    
+    from rest_framework import serializers
+
+
+
+class ChangePasswordSerializer(serializers.Serializer):
+    current_password = serializers.CharField(write_only=True)
+    new_password = serializers.CharField(write_only=True)
+    confirm_password = serializers.CharField(write_only=True)
+    
+
+    def validate(self, attrs):
+        user = self.context['request'].user
+
+        if not user.check_password(attrs['current_password']):
+            raise serializers.ValidationError({
+                'current_password': 'رمز عبور فعلی اشتباه است.'
+            })
+
+        if attrs['new_password'] != attrs['confirm_password']:
+            raise serializers.ValidationError({
+                'confirm_password': 'رمز عبور جدید و تکرار آن یکسان نیستند.'
+            })
+
+        try:
+            validate_password(attrs['new_password'], user=user)
+        except ValidationError as error:
+            raise serializers.ValidationError({
+                'new_password': error.messages
+            })
+
+        return attrs    
