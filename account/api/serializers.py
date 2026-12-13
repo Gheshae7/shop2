@@ -17,4 +17,18 @@ class UserSerializer(serializers.ModelSerializer):
         new_user.set_password(validated_data.get('password'))
         new_user.save()
         return new_user
+    
+    
+class UserProfileSerializer(serializers.ModelSerializer):
+    avatar = serializers.SerializerMethodField()
+    class Meta:
+        model = User
+        exclude = ('last_login', 'password', 'is_superuser', 'is_staff', 'email_active_code', 'groups', 'user_permissions')
+        
+    def get_avatar(self, obj):
+        avatar_url = obj.avatar.url if obj.avatar else None
+        if avatar_url is not None:
+            request = self.context.get('request')
+            return request.build_absolute_uri(avatar_url)
+        return None
         

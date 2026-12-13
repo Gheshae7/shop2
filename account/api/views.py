@@ -2,11 +2,13 @@ from rest_framework.response import Response
 from rest_framework.authentication import TokenAuthentication
 from rest_framework import status
 from rest_framework.views import APIView
-from .serializers import UserSerializer
+from .serializers import UserSerializer, UserProfileSerializer
 from account.models import User
 from django.db.models import Q
 from rest_framework.authtoken.models import Token
 from account.tasks.send_emails import send_email
+from rest_framework.authentication import TokenAuthentication
+from rest_framework.permissions import IsAuthenticated
 
 
 class RegisterAccountAPIView(APIView):
@@ -26,3 +28,11 @@ class RegisterAccountAPIView(APIView):
                     "user": user_serializer.data
                 }, status=status.HTTP_201_CREATED)
             return Response(user_serializer.errors)
+        
+
+class ProfileAccountAPIView(APIView):
+    authentication_classes = (TokenAuthentication,)
+    permission_classes = (IsAuthenticated,)
+    def post(self, request):
+        profile_serializer = UserProfileSerializer(request.user, context={'request': request})
+        return Response(data=profile_serializer.data, status=status.HTTP_200_OK)
