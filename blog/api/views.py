@@ -3,11 +3,11 @@ from rest_framework.views import APIView
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.permissions import IsAuthenticated, IsAdminUser
 from rest_framework.authentication import TokenAuthentication
-from .serializers import BlogsCategoriesSerializer, UpdateBlogsCategoriesSerializer
-from blog.models import BlogCategory
+from .serializers import BlogsCategoriesSerializer, UpdateBlogsCategoriesSerializer, BlogsTagsSerializer, UpdateBlogsTagsSerializer
+from blog.models import BlogCategory, BlogTag
 from rest_framework import status 
 
-
+# region BlogCategory Model
 class BlogsCategoriesListAPIView(APIView):
     def get(self, request):
         categories = BlogCategory.objects.filter(is_active=True)
@@ -54,7 +54,61 @@ class DeleteBlogCategoryAPIView(APIView):
     def delete(self, request, pk):
         try:
             BlogCategory.objects.get(id=pk).delete()
-            return Response(data={'message': '{pk} is deleted'}, status=status.HTTP_200_OK)
+            return Response(data={'message': f'{pk} is deleted'}, status=status.HTTP_200_OK)
         except BlogCategory.DoesNotExist as err:
             return Response(data={'message': 'category not found'}, status=status.HTTP_400_BAD_REQUEST)
-       
+# endregion BlogCategory Model
+    
+    
+# region BlogTag Model
+class BlogsTagsListAPIView(APIView):
+    def get(self, request):
+        tags = BlogTag.objects.filter(is_active=True)
+        tags_serializers = BlogsTagsSerializer(instance=tags, many=True)
+        return Response(data=tags_serializers.data, status=status.HTTP_200_OK)
+    
+
+class AddsBlogsTagsAPIView(APIView):
+    authentication_classes = (TokenAuthentication,)
+    permission_classes = (IsAuthenticated, IsAdminUser)
+    def post(self, request):
+        many_is = isinstance(request.data, list)
+        tags_serializers = BlogsTagsSerializer(data=request.data, many=many_is)
+        if tags_serializers.is_valid():
+            tags_serializers.save()
+            return Response(data=tags_serializers.data, status=status.HTTP_201_CREATED)
+        return Response(data=tags_serializers.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+class UpdatesBlogsTagsAPIView(APIView):
+    authentication_classes = (TokenAuthentication,)
+    permission_classes = (IsAuthenticated, IsAdminUser)
+    def post(self, request):
+        many_is = isinstance(request.data, list)
+        if many_is:
+            tags_id = [item['id'] for item in request.data]   
+            tags = BlogTag.objects.filter(is_active=True, id__in=tags_id)
+            tags_serializers = UpdateBlogsTagsSerializer(instance=tags ,data=request.data, many=True, partial=True)
+            if tags_serializers.is_valid():
+                tags_serializers.save()
+                return Response(data=tags_serializers.data, status=status.HTTP_200_OK)
+            return Response(data=tags_serializers.errors, status=status.HTTP_400_BAD_REQUEST)
+
+        else:
+            tag = BlogTag.objects.filter(is_active=True, id=request.data.get('id')).first()
+            tag_serializers = UpdateBlogsTagsSerializer(instance=tag ,data=request.data, many=False, partial=True)
+            if tag_serializers.is_valid():
+                tag_serializers.save()
+                return Response(data=tag_serializers.data, status=status.HTTP_200_OK)
+            return Response(data=tag_serializers.errors, status=status.HTTP_400_BAD_REQUEST)
+        
+        
+class DeleteBlogTagAPIView(APIView):
+    def delete(self, request, pk):
+        try:
+            BlogTag.objects.get(id=pk).delete()
+            return Response(data={'message': f'{pk} is deleted'}, status=status.HTTP_200_OK)
+        except BlogTag.DoesNotExist:
+            return Response(data={'message': 'tag not found'}, status=status.HTTP_400_BAD_REQUEST)  
+# endregion BlogTag Model
+   
