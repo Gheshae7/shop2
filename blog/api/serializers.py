@@ -1,6 +1,7 @@
 from rest_framework import serializers
 from blog.models import BlogCategory, BlogTag, Blog, BlogSection
 from product.models import Product
+from django.db.models import Count
 
 
 # region Nested
@@ -127,6 +128,8 @@ class BlogsListSerializer(serializers.ModelSerializer):
     category = serializers.SlugRelatedField(slug_field='url_name', queryset=BlogCategory.objects.filter(is_active=True),)
     product = serializers.SlugRelatedField(slug_field='slug', many=True, queryset=Product.objects.filter(is_active=True),)
     blog_sections = BlogSectionsListSerializerForNested(many=True)
+    count_view = serializers.SerializerMethodField()
+    count_like = serializers.SerializerMethodField()
     
     class Meta:
         model = Blog
@@ -149,6 +152,14 @@ class BlogsListSerializer(serializers.ModelSerializer):
             request = self.context.get('request')
             return request.build_absolute_uri(image_url)
         return ''
+    
+    
+    def get_count_view(self, obj):
+        return obj.count_views.count()
+    
+
+    def get_count_like(self, obj):
+        return obj.count_likes.count()
 # endregion Blog Model
 
 
