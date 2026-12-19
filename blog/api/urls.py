@@ -6,6 +6,7 @@ from . import views
 urlpatterns = [
     # region BlogCategory Model
     path('blog-categories', views.BlogsCategoriesListAPIView.as_view(), name='blogs_categories_list_api'),
+    path('detail-blog-category/<url_name>', views.DetailBlogCategoryAPIView.as_view(), name='detail_blog_category_list_api'),
     path('add-blog-categories', views.AddsBlogsCategoriesAPIView.as_view(), name='add_blogs_categories_api'),
     path('update-blog-categories', views.UpdatesBlogsCategoriesAPIView.as_view(), name='update_blogs_categories_api'),
     path('delete-blog-category/<pk>', views.DeleteBlogCategoryAPIView.as_view(), name='delete_blog_category_api'),
@@ -13,6 +14,7 @@ urlpatterns = [
     
     # region BlogTag Model
     path('blog-tags', views.BlogsTagsListAPIView.as_view(), name='blogs_tags_list_api'),
+    path('detail-blog-tag/<pk>', views.DetailBlogTagAPIView.as_view(), name='detail_blog_tag_list_api'),
     path('add-blog-tags', views.AddsBlogsTagsAPIView.as_view(), name='add_blogs_tags_api'),
     path('update-blog-tags', views.UpdatesBlogsTagsAPIView.as_view(), name='update_blogs_tags_api'),
     path('delete-blog-tag/<pk>', views.DeleteBlogTagAPIView.as_view(), name='delete_blog_tag_api'),
@@ -20,6 +22,7 @@ urlpatterns = [
 
     # region Blog Model
     path('blogs', views.BlogsListAPIView.as_view(), name='blogs_list_api'),
+    path('detail-blog/<slug>', views.DetailBlogAPIView.as_view(), name='detail_blog_api'),
     path('add-blog', views.AddBlogsAPIView.as_view(), name='add_blogs_api'),
     path('update-blog/<slug>', views.UpdateBlogsAPIView.as_view(), name='update_blogs_api'),
     path('delete-blog/<slug>', views.DeleteBlogTagAPIView.as_view(), name='delete_blogs_api'),

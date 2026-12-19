@@ -16,6 +16,16 @@ class BlogsCategoriesListAPIView(APIView):
         categories_serializers = BlogsCategoriesSerializer(instance=categories, many=True)
         return Response(data=categories_serializers.data, status=status.HTTP_200_OK)
     
+   
+class DetailBlogCategoryAPIView(APIView):
+    def get(self, request, url_name):
+        try:
+            category = BlogCategory.objects.get(url_name=url_name)
+            category_serializer = BlogsCategoriesSerializer(instance=category, many=False,)
+            return Response(data=category_serializer.data, status=status.HTTP_200_OK)
+        except Blog.DoesNotExist:
+            return Response(data={'message': 'category is not found'}, status=status.HTTP_404_NOT_FOUND) 
+    
 
 class AddsBlogsCategoriesAPIView(APIView):
     authentication_classes = (TokenAuthentication,)
@@ -70,6 +80,16 @@ class BlogsTagsListAPIView(APIView):
         return Response(data=tags_serializers.data, status=status.HTTP_200_OK)
     
 
+class DetailBlogTagAPIView(APIView):
+    def get(self, request, pk):
+        try:
+            tag = BlogTag.objects.get(id=pk)
+            tag_serializer = BlogsTagsSerializer(instance=tag, many=False,)
+            return Response(data=tag_serializer.data, status=status.HTTP_200_OK)
+        except Blog.DoesNotExist:
+            return Response(data={'message': 'tag is not found'}, status=status.HTTP_404_NOT_FOUND) 
+
+
 class AddsBlogsTagsAPIView(APIView):
     authentication_classes = (TokenAuthentication,)
     permission_classes = (IsAuthenticated, IsAdminUser)
@@ -121,6 +141,16 @@ class BlogsListAPIView(APIView):
         blogs = Blog.objects.filter(is_active=True).order_by('id')
         blogs_serializer = BlogsListSerializer(instance=blogs, many=True)
         return Response(data=blogs_serializer.data, status=status.HTTP_200_OK)
+    
+    
+class DetailBlogAPIView(APIView):
+    def get(self, request, slug):
+        try:
+            blog = Blog.objects.get(slug=slug)
+            blog_serializer = BlogsListSerializer(instance=blog, many=False,)
+            return Response(data=blog_serializer.data, status=status.HTTP_200_OK)
+        except Blog.DoesNotExist:
+            return Response(data={'message': 'blog is not found'}, status=status.HTTP_404_NOT_FOUND)
     
     
 class AddBlogsAPIView(APIView):
