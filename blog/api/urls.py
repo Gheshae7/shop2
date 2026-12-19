@@ -17,4 +17,9 @@ urlpatterns = [
     path('update-blog-tags', views.UpdatesBlogsTagsAPIView.as_view(), name='update_blogs_tags_api'),
     path('delete-blog-tag/<pk>', views.DeleteBlogTagAPIView.as_view(), name='delete_blog_tag_api'),
     # endregion BlogTag Model
+
+    # region Blog Model
+    path('blogs', views.BlogsListAPIView.as_view(), name='blogs_list_api'),
+    # endregion Blog Model
+
 ]

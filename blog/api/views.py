@@ -3,8 +3,8 @@ from rest_framework.views import APIView
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.permissions import IsAuthenticated, IsAdminUser
 from rest_framework.authentication import TokenAuthentication
-from .serializers import BlogsCategoriesSerializer, UpdateBlogsCategoriesSerializer, BlogsTagsSerializer, UpdateBlogsTagsSerializer
-from blog.models import BlogCategory, BlogTag
+from .serializers import BlogsCategoriesSerializer, UpdateBlogsCategoriesSerializer, BlogsTagsSerializer, UpdateBlogsTagsSerializer, BlogsListSerializer
+from blog.models import BlogCategory, BlogTag, Blog
 from rest_framework import status 
 
 # region BlogCategory Model
@@ -111,4 +111,12 @@ class DeleteBlogTagAPIView(APIView):
         except BlogTag.DoesNotExist:
             return Response(data={'message': 'tag not found'}, status=status.HTTP_400_BAD_REQUEST)  
 # endregion BlogTag Model
-   
+
+
+# region Blog Model
+class BlogsListAPIView(APIView):
+    def get(self, request):
+        blogs = Blog.objects.filter(is_active=True).order_by('id')
+        blogs_serializer = BlogsListSerializer(instance=blogs, many=True)
+        return Response(data=blogs_serializer.data, status=status.HTTP_200_OK)
+# endregion Blog Model
