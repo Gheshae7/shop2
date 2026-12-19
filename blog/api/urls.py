@@ -20,6 +20,9 @@ urlpatterns = [
 
     # region Blog Model
     path('blogs', views.BlogsListAPIView.as_view(), name='blogs_list_api'),
+    path('add-blog', views.AddBlogsAPIView.as_view(), name='add_blogs_api'),
+    path('update-blog/<slug>', views.UpdateBlogsAPIView.as_view(), name='update_blogs_api'),
+    path('delete-blog/<slug>', views.DeleteBlogTagAPIView.as_view(), name='delete_blogs_api'),
     # endregion Blog Model
 
 ]

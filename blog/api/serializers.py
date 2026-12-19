@@ -121,18 +121,16 @@ class BlogsListSerializer(serializers.ModelSerializer):
     class Meta:
         model = Blog
         fields = '__all__'
-        read_only_fields = ('created_at', 'updated_at',)
+        read_only_fields = ('created_at', 'updated_at', 'id', 'slug')
         extra_kwargs = {
             'name': {'max_length': 450, 'required': True},
             'short_text': {'max_length': 600, 'required': True},
             'summary': {'required': True},
             'reading_time': {'required': True},
-            'image': {'required': False},
+            'image': {'required': True},
             'tag': {'required': False},
             'category': {'required': False},
             'product': {'required': False},
-            'slug': {'max_length': 550, 'required': True},
-
         }
     
     def get_image(self, obj):
@@ -141,5 +139,4 @@ class BlogsListSerializer(serializers.ModelSerializer):
             request = self.context.get('request')
             return request.build_absolute_uri(image_url)
         return ''
-        
 # endregion Blog Model
