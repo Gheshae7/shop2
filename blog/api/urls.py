@@ -28,4 +28,11 @@ urlpatterns = [
     path('delete-blog/<slug>', views.DeleteBlogTagAPIView.as_view(), name='delete_blogs_api'),
     # endregion Blog Model
 
+    # region BlogSection Model
+    path('blogs-sections', views.BlogsSectionsListAPIView.as_view(), name='blogs_sections_list_api'),
+    path('detail-blog-section/<pk>', views.DetailBlogSectionAPIView.as_view(), name='detail_blog_section_api'),
+    path('add-blog-section', views.AddBlogSectionAPIView.as_view(), name='add_blog_section_api'),
+    path('update-blog-section/<pk>', views.UpdateBlogSectionAPIView.as_view(), name='update_blog_section_api'),
+    path('delete-blog-section/<pk>', views.DeleteBlogSectionAPIView.as_view(), name='delete_blog_section_api'),
+    # endregion BlogSection Model
 ]

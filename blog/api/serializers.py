@@ -1,6 +1,15 @@
 from rest_framework import serializers
-from blog.models import BlogCategory, BlogTag, Blog
+from blog.models import BlogCategory, BlogTag, Blog, BlogSection
 from product.models import Product
+
+
+# region Nested
+class BlogSectionsListSerializerForNested(serializers.ModelSerializer):
+    class Meta:
+        model = BlogSection
+        fields = ('title', 'content', 'order',)
+# endregion Nested
+
 
 # region BlogCategory Model
 class BlogCategoryListSerializer(serializers.ListSerializer):
@@ -117,6 +126,7 @@ class BlogsListSerializer(serializers.ModelSerializer):
     tag = serializers.SlugRelatedField(slug_field='name', many=True, queryset=BlogTag.objects.filter(is_active=True),)
     category = serializers.SlugRelatedField(slug_field='url_name', queryset=BlogCategory.objects.filter(is_active=True),)
     product = serializers.SlugRelatedField(slug_field='slug', many=True, queryset=Product.objects.filter(is_active=True),)
+    blog_sections = BlogSectionsListSerializerForNested(many=True)
     
     class Meta:
         model = Blog
@@ -140,3 +150,20 @@ class BlogsListSerializer(serializers.ModelSerializer):
             return request.build_absolute_uri(image_url)
         return ''
 # endregion Blog Model
+
+
+# region BlogSection Model
+class BlogSectionsListSerializer(serializers.ModelSerializer):
+    blog = serializers.SlugRelatedField(slug_field='name', queryset=Blog.objects.filter(is_active=True))
+    
+    class Meta:
+        model = BlogSection
+        fields = '__all__'
+        read_only_fields = ('created_at', 'updated_at', 'id',)
+        extra_kwargs = {
+            'blog' : {'required': True},
+            'title': {'max_length': 250, 'required': True},
+            'content': {'required': True},
+            'order': {'required': False},
+        }
+# endregion BlogSection Model

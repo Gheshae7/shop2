@@ -3,8 +3,8 @@ from rest_framework.views import APIView
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.permissions import IsAuthenticated, IsAdminUser
 from rest_framework.authentication import TokenAuthentication
-from .serializers import BlogsCategoriesSerializer, UpdateBlogsCategoriesSerializer, BlogsTagsSerializer, UpdateBlogsTagsSerializer, BlogsListSerializer
-from blog.models import BlogCategory, BlogTag, Blog
+from .serializers import BlogsCategoriesSerializer, UpdateBlogsCategoriesSerializer, BlogsTagsSerializer, UpdateBlogsTagsSerializer, BlogsListSerializer, BlogSectionsListSerializer
+from blog.models import BlogCategory, BlogTag, Blog, BlogSection
 from rest_framework import status 
 from rest_framework.parsers import JSONParser, MultiPartParser, FormParser
 
@@ -187,3 +187,57 @@ class DeleteBlogTagAPIView(APIView):
         except Blog.DoesNotExist:
             return Response(data={'message': 'tag not found'}, status=status.HTTP_404_NOT_FOUND)  
 # endregion Blog Model
+
+
+# region BlogSection Model
+class BlogsSectionsListAPIView(APIView):
+    def get(self, request):
+        blogs_sections = BlogSection.objects.filter(is_active=True)
+        blogs_sections_serializer = BlogSectionsListSerializer(instance=blogs_sections, many=True)
+        return Response(data=blogs_sections_serializer.data, status=status.HTTP_200_OK)
+    
+    
+class DetailBlogSectionAPIView(APIView):
+    def get(self, request, pk):
+        try:
+            blog_section = BlogSection.objects.get(id=pk)
+            blog_section_serializer = BlogSectionsListSerializer(instance=blog_section, many=False,)
+            return Response(data=blog_section_serializer.data, status=status.HTTP_200_OK)
+        except BlogSection.DoesNotExist:
+            return Response(data={'message': 'blog section is not found'}, status=status.HTTP_404_NOT_FOUND)
+    
+    
+class AddBlogSectionAPIView(APIView):
+    authentication_classes = (TokenAuthentication,)
+    permission_classes = (IsAuthenticated, IsAdminUser)
+    def post(self, request):
+        blog_section_serializer = BlogSectionsListSerializer(data=request.data, many=False)
+        if blog_section_serializer.is_valid():
+            blog_section_serializer.save()
+            return Response(data=blog_section_serializer.data, status=status.HTTP_201_CREATED)
+        return Response(data=blog_section_serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+class UpdateBlogSectionAPIView(APIView):
+    authentication_classes = (TokenAuthentication,)
+    permission_classes = (IsAuthenticated, IsAdminUser)
+    def put(self, request, pk):
+        try:
+            blog_section = BlogSection.objects.get(id=pk)
+            blog_section_serializer = BlogSectionsListSerializer(instance=blog_section, data=request.data, many=False, partial=True)
+            if blog_section_serializer.is_valid():
+                blog_section_serializer.save()
+                return Response(data=blog_section_serializer.data, status=status.HTTP_200_OK)
+            return Response(data=blog_section_serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+        except Blog.DoesNotExist:
+            return Response(data={'message': 'blog is not found'}, status=status.HTTP_404_NOT_FOUND)
+            
+
+class DeleteBlogSectionAPIView(APIView):
+    def delete(self, request, pk):
+        try:
+            BlogSection.objects.get(id=pk).delete()
+            return Response(data={'message': f'{pk} is deleted'}, status=status.HTTP_200_OK)
+        except Blog.DoesNotExist:
+            return Response(data={'message': 'blog section not found'}, status=status.HTTP_404_NOT_FOUND)  
+# endregion BlogSection Model
