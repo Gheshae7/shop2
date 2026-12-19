@@ -15,7 +15,7 @@ class BlogsCategoriesListAPIView(APIView):
         return Response(data=categories_serializers.data, status=status.HTTP_200_OK)
     
 
-class AddBlogsCategoriesListAPIView(APIView):
+class AddsBlogsCategoriesAPIView(APIView):
     authentication_classes = (TokenAuthentication,)
     permission_classes = (IsAuthenticated, IsAdminUser)
     def post(self, request):
@@ -27,7 +27,7 @@ class AddBlogsCategoriesListAPIView(APIView):
         return Response(data=categories_serializers.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
-class UpdateBlogsCategoriesListAPIView(APIView):
+class UpdatesBlogsCategoriesAPIView(APIView):
     authentication_classes = (TokenAuthentication,)
     permission_classes = (IsAuthenticated, IsAdminUser)
     def post(self, request):
@@ -48,3 +48,13 @@ class UpdateBlogsCategoriesListAPIView(APIView):
                 category_serializers.save()
                 return Response(data=category_serializers.data, status=status.HTTP_200_OK)
             return Response(data=category_serializers.errors, status=status.HTTP_400_BAD_REQUEST)
+        
+        
+class DeleteBlogCategoryAPIView(APIView):
+    def delete(self, request, pk):
+        try:
+            BlogCategory.objects.get(id=pk).delete()
+            return Response(data={'message': '{pk} is deleted'}, status=status.HTTP_200_OK)
+        except BlogCategory.DoesNotExist as err:
+            return Response(data={'message': 'category not found'}, status=status.HTTP_400_BAD_REQUEST)
+       
