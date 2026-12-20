@@ -1,7 +1,8 @@
 from rest_framework import serializers
-from blog.models import BlogCategory, BlogTag, Blog, BlogSection
+from blog.models import BlogCategory, BlogTag, Blog, BlogSection, BlogComment
 from product.models import Product
 from django.db.models import Count
+from account.models import User
 
 
 # region Nested
@@ -178,3 +179,27 @@ class BlogSectionsListSerializer(serializers.ModelSerializer):
             'order': {'required': False},
         }
 # endregion BlogSection Model
+
+
+# region BlogComment Model
+class BlogCommentsLisrSerializer(serializers.ModelSerializer):
+    blog = serializers.SlugRelatedField(slug_field='name', queryset=Blog.objects.filter(is_active=True), many=False, required=True)
+    parent = serializers.PrimaryKeyRelatedField(queryset=BlogComment.objects.filter(is_active=True), many=False, required=False, allow_null=True)
+    author = serializers.SlugRelatedField(slug_field='username' ,queryset=User.objects.filter(is_active=True), many=False, required=False, allow_null=True)
+    class Meta:
+        model = BlogComment
+        fields = '__all__'
+        read_only_fields = ('created_at', 'updated_at', 'id', 'is_active')
+        extra_kwargs = {
+            'text': {'required': True, 'max_length': 255},
+            'rating': {'required': False,},
+            'author': {'required': False,},
+            'name': {'required': False,  'max_length': 100},
+        }
+        
+    def validate(self, attrs):
+        request = self.context.get('request')
+        if request and request.user.is_authenticated:
+            attrs['author'] = request.user
+        return attrs
+# endregion BlogComment Model

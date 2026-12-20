@@ -1,12 +1,13 @@
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework.pagination import PageNumberPagination
-from rest_framework.permissions import IsAuthenticated, IsAdminUser
+from rest_framework.permissions import IsAuthenticated, IsAdminUser, AllowAny
 from rest_framework.authentication import TokenAuthentication
-from .serializers import BlogsCategoriesSerializer, UpdateBlogsCategoriesSerializer, BlogsTagsSerializer, UpdateBlogsTagsSerializer, BlogsListSerializer, BlogSectionsListSerializer
-from blog.models import BlogCategory, BlogTag, Blog, BlogSection
+from .serializers import BlogsCategoriesSerializer, UpdateBlogsCategoriesSerializer, BlogsTagsSerializer, UpdateBlogsTagsSerializer, BlogsListSerializer, BlogSectionsListSerializer, BlogCommentsLisrSerializer
+from blog.models import BlogCategory, BlogTag, Blog, BlogSection, BlogComment
 from rest_framework import status 
 from rest_framework.parsers import JSONParser, MultiPartParser, FormParser
+from .permissions import IsAuthor
 
 
 # region BlogCategory Model
@@ -241,3 +242,62 @@ class DeleteBlogSectionAPIView(APIView):
         except Blog.DoesNotExist:
             return Response(data={'message': 'blog section not found'}, status=status.HTTP_404_NOT_FOUND)  
 # endregion BlogSection Model
+
+
+# region BlogComment Model
+class BlogsCommentsListAPIView(APIView):
+    def get(self, request):
+        blogs_comments = BlogComment.objects.filter(is_active=True)
+        blogs_comments_serializer = BlogCommentsLisrSerializer(instance=blogs_comments, many=True)
+        return Response(data=blogs_comments_serializer.data, status=status.HTTP_200_OK)
+    
+    
+class DetailBlogsCommentsAPIView(APIView):
+    def get(self, request, pk):
+        try:
+            blog_comment = BlogComment.objects.get(id=pk)
+            blog_comment_serializer = BlogCommentsLisrSerializer(instance=blog_comment, many=False,)
+            return Response(data=blog_comment_serializer.data, status=status.HTTP_200_OK)
+        except BlogComment.DoesNotExist:
+            return Response(data={'message': 'blog comment is not found'}, status=status.HTTP_404_NOT_FOUND)
+    
+    
+class AddBlogCommentAPIView(APIView):
+    authentication_classes = (TokenAuthentication,)
+    permission_classes = (AllowAny,)
+    def post(self, request):
+        blog_comment_serializer = BlogCommentsLisrSerializer(data=request.data, many=False, context={'request': request})
+        if blog_comment_serializer.is_valid():
+            blog_comment_serializer.save()
+            return Response(data=blog_comment_serializer.data, status=status.HTTP_201_CREATED)
+        return Response(data=blog_comment_serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+class UpdateBlogCommentAPIView(APIView):
+    authentication_classes = (TokenAuthentication,)
+    permission_classes = (IsAuthenticated, IsAuthor)
+    def put(self, request, pk):
+        try:
+            blog_comment = BlogComment.objects.get(id=pk)
+            self.check_object_permissions(request, blog_comment)
+            blog_comment_serializer = BlogCommentsLisrSerializer(instance=blog_comment, data=request.data, many=False, partial=True)
+            if blog_comment_serializer.is_valid():
+                blog_comment_serializer.save()
+                return Response(data=blog_comment_serializer.data, status=status.HTTP_200_OK)
+            return Response(data=blog_comment_serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+        except Blog.DoesNotExist:
+            return Response(data={'message': 'blog comment is not found'}, status=status.HTTP_404_NOT_FOUND)
+            
+
+class DeleteBlogCommentAPIView(APIView):
+    authentication_classes = (TokenAuthentication,)
+    permission_classes = (IsAuthenticated, IsAuthor)
+    def delete(self, request, pk):
+        try:
+            blog_comment = BlogComment.objects.get(id=pk)
+            self.check_object_permissions(request, blog_comment)
+            blog_comment.delete()
+            return Response(data={'message': f'{pk} is deleted'}, status=status.HTTP_200_OK)
+        except Blog.DoesNotExist:
+            return Response(data={'message': 'blog comment not found'}, status=status.HTTP_404_NOT_FOUND)  
+# endregion BlogComment Model
