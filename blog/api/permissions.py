@@ -7,3 +7,10 @@ class IsAuthor(BasePermission):
         if obj.author == request.user:
             return True
         return False
+    
+
+class IsUser(BasePermission):
+    def has_object_permission(self, request, view, obj):
+        if obj.user == request.user:
+            return True
+        return False

@@ -161,4 +161,11 @@ class BlogCommentReaction(BaseModel):
         ordering = ['is_active', 'updated_at']
         db_table = 'comment_reactions_blog'
         db_table_comment = 'This table is for comment reactions' 
+        
+        constraints = [
+            models.UniqueConstraint(
+                fields=['user', 'comment'],
+                name='unique_user_comment_reaction'
+            )
+        ]
                    

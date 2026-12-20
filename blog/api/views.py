@@ -3,11 +3,11 @@ from rest_framework.views import APIView
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.permissions import IsAuthenticated, IsAdminUser, AllowAny
 from rest_framework.authentication import TokenAuthentication
-from .serializers import BlogsCategoriesSerializer, UpdateBlogsCategoriesSerializer, BlogsTagsSerializer, UpdateBlogsTagsSerializer, BlogsListSerializer, BlogSectionsListSerializer, BlogCommentsLisrSerializer, BlogDetailSerializer
-from blog.models import BlogCategory, BlogTag, Blog, BlogSection, BlogComment
+from .serializers import BlogsCategoriesSerializer, UpdateBlogsCategoriesSerializer, BlogsTagsSerializer, UpdateBlogsTagsSerializer, BlogsListSerializer, BlogSectionsListSerializer, BlogCommentsLisrSerializer, BlogDetailSerializer, BlogCommentReactionsListSerializer
+from blog.models import BlogCategory, BlogTag, Blog, BlogSection, BlogComment, BlogCommentReaction
 from rest_framework import status 
 from rest_framework.parsers import JSONParser, MultiPartParser, FormParser
-from .permissions import IsAuthor
+from .permissions import IsAuthor, IsUser
 
 
 # region BlogCategory Model
@@ -301,3 +301,50 @@ class DeleteBlogCommentAPIView(APIView):
         except Blog.DoesNotExist:
             return Response(data={'message': 'blog comment not found'}, status=status.HTTP_404_NOT_FOUND)  
 # endregion BlogComment Model
+
+
+# region BlogCommentReaction Model
+class BlogCommentReactionsListAPIView(APIView):
+    authentication_classes = (TokenAuthentication,)
+    permission_classes = (IsAuthenticated, IsAdminUser)
+    def get(self, request):
+        blog_comment_reactions = BlogCommentReaction.objects.filter(is_active=True)
+        blog_comment_reactions_serializer = BlogCommentReactionsListSerializer(instance=blog_comment_reactions, many=True)
+        return Response(data=blog_comment_reactions_serializer.data, status=status.HTTP_200_OK)
+    
+    
+class DetailBlogCommentReactionAPIView(APIView):
+    authentication_classes = (TokenAuthentication,)
+    permission_classes = (IsAuthenticated, IsAdminUser)
+    def get(self, request, pk):
+        try:
+            blog_comment_reaction = BlogCommentReaction.objects.get(id=pk)
+            blog_comment_reaction_serializer = BlogCommentReactionsListSerializer(instance=blog_comment_reaction, many=False,)
+            return Response(data=blog_comment_reaction_serializer.data, status=status.HTTP_200_OK)
+        except BlogCommentReaction.DoesNotExist:
+            return Response(data={'message': 'blog comment reaction is not found'}, status=status.HTTP_404_NOT_FOUND)
+    
+    
+class AddBlogCommentReactionAPIView(APIView):
+    authentication_classes = (TokenAuthentication,)
+    permission_classes = (IsAuthenticated,)
+    def post(self, request):
+        blog_comment_reaction_serializer = BlogCommentReactionsListSerializer(data=request.data, many=False, context={'request': request})
+        if blog_comment_reaction_serializer.is_valid():
+            blog_comment_reaction_serializer.save()
+            return Response(data=blog_comment_reaction_serializer.data, status=status.HTTP_201_CREATED)
+        return Response(data=blog_comment_reaction_serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+            
+
+class DeleteBlogCommentReactionAPIView(APIView):
+    authentication_classes = (TokenAuthentication,)
+    permission_classes = (IsAuthenticated, IsUser)
+    def delete(self, request, pk):
+        try:
+            blog_comment_reaction = BlogCommentReaction.objects.get(id=pk)
+            self.check_object_permissions(request, blog_comment_reaction)
+            blog_comment_reaction.delete()
+            return Response(data={'message': f'{pk} is deleted'}, status=status.HTTP_200_OK)
+        except Blog.DoesNotExist:
+            return Response(data={'message': 'blog comment reaction not found'}, status=status.HTTP_404_NOT_FOUND)  
+# endregion BlogCommentReaction Model
