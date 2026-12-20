@@ -3,7 +3,7 @@ from rest_framework.views import APIView
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.permissions import IsAuthenticated, IsAdminUser, AllowAny
 from rest_framework.authentication import TokenAuthentication
-from .serializers import BlogsCategoriesSerializer, UpdateBlogsCategoriesSerializer, BlogsTagsSerializer, UpdateBlogsTagsSerializer, BlogsListSerializer, BlogSectionsListSerializer, BlogCommentsLisrSerializer
+from .serializers import BlogsCategoriesSerializer, UpdateBlogsCategoriesSerializer, BlogsTagsSerializer, UpdateBlogsTagsSerializer, BlogsListSerializer, BlogSectionsListSerializer, BlogCommentsLisrSerializer, BlogDetailSerializer
 from blog.models import BlogCategory, BlogTag, Blog, BlogSection, BlogComment
 from rest_framework import status 
 from rest_framework.parsers import JSONParser, MultiPartParser, FormParser
@@ -148,7 +148,7 @@ class DetailBlogAPIView(APIView):
     def get(self, request, slug):
         try:
             blog = Blog.objects.get(slug=slug)
-            blog_serializer = BlogsListSerializer(instance=blog, many=False,)
+            blog_serializer = BlogDetailSerializer(instance=blog, many=False,)
             return Response(data=blog_serializer.data, status=status.HTTP_200_OK)
         except Blog.DoesNotExist:
             return Response(data={'message': 'blog is not found'}, status=status.HTTP_404_NOT_FOUND)

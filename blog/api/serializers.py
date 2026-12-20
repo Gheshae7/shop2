@@ -10,6 +10,15 @@ class BlogSectionsListSerializerForNested(serializers.ModelSerializer):
     class Meta:
         model = BlogSection
         fields = ('title', 'content', 'order',)
+        
+
+class BlogCommentsLisrSerializerForNested(serializers.ModelSerializer):
+    parent = serializers.PrimaryKeyRelatedField(queryset=BlogComment.objects.filter(is_active=True), many=False, required=False, allow_null=True)
+    author = serializers.SlugRelatedField(slug_field='username' ,queryset=User.objects.filter(is_active=True), many=False, required=False, allow_null=True)
+    class Meta:
+        model = BlogComment
+        fields = '__all__'
+        read_only_fields = ('created_at', 'updated_at', 'id',)
 # endregion Nested
 
 
@@ -128,7 +137,46 @@ class BlogsListSerializer(serializers.ModelSerializer):
     tag = serializers.SlugRelatedField(slug_field='name', many=True, queryset=BlogTag.objects.filter(is_active=True),)
     category = serializers.SlugRelatedField(slug_field='url_name', queryset=BlogCategory.objects.filter(is_active=True),)
     product = serializers.SlugRelatedField(slug_field='slug', many=True, queryset=Product.objects.filter(is_active=True),)
+    count_view = serializers.SerializerMethodField()
+    count_like = serializers.SerializerMethodField()
+    
+    class Meta:
+        model = Blog
+        fields = '__all__'
+        read_only_fields = ('created_at', 'updated_at', 'id', 'slug')
+        extra_kwargs = {
+            'name': {'max_length': 450, 'required': True},
+            'short_text': {'max_length': 600, 'required': True},
+            'summary': {'required': True},
+            'reading_time': {'required': True},
+            'image': {'required': True},
+            'tag': {'required': False},
+            'category': {'required': False},
+            'product': {'required': False},
+        }
+    
+    def get_image(self, obj):
+        image_url = obj.image.url
+        if image_url:
+            request = self.context.get('request')
+            return request.build_absolute_uri(image_url)
+        return ''
+    
+    
+    def get_count_view(self, obj):
+        return obj.count_views.count()
+    
+
+    def get_count_like(self, obj):
+        return obj.count_likes.count()
+    
+
+class BlogDetailSerializer(serializers.ModelSerializer):
+    tag = serializers.SlugRelatedField(slug_field='name', many=True, queryset=BlogTag.objects.filter(is_active=True),)
+    category = serializers.SlugRelatedField(slug_field='url_name', queryset=BlogCategory.objects.filter(is_active=True),)
+    product = serializers.SlugRelatedField(slug_field='slug', many=True, queryset=Product.objects.filter(is_active=True),)
     blog_sections = BlogSectionsListSerializerForNested(many=True)
+    blog_comments = BlogCommentsLisrSerializerForNested(many=True)
     count_view = serializers.SerializerMethodField()
     count_like = serializers.SerializerMethodField()
     
