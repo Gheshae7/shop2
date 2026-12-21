@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from blog.models import BlogCategory, BlogTag, Blog, BlogSection, BlogComment, BlogCommentReaction
+from blog.models import BlogCategory, BlogTag, Blog, BlogSection, BlogComment, BlogCommentReaction, BlogLike
 from product.models import Product
 from django.db.models import Count
 from account.models import User
@@ -275,5 +275,28 @@ class BlogCommentReactionsListSerializer(serializers.ModelSerializer):
         user = self.context['request'].user
         if BlogCommentReaction.objects.filter(comment=comment, user=user).exists():
             raise serializers.ValidationError('شما قبلاً به این کامنت واکنش داده‌اید.')
+        return attrs
+# endregion BlogCommentReaction Model
+
+
+# region BlogCommentReaction Model
+class BlogLikesListSerializer(serializers.ModelSerializer):
+    blog = serializers.SlugRelatedField(slug_field='name', queryset=Blog.objects.filter(is_active=True), many=False, required=True, allow_null=False)
+    class Meta:
+        model = BlogLike
+        fields = '__all__'
+        read_only_fields = ('created_at', 'updated_at', 'id', 'is_active', 'user')
+        
+        
+    def create(self, validated_data):
+        request = self.context.get('request')
+        return BlogLike.objects.create(user=request.user, **validated_data)
+        
+        
+    def validate(self, attrs):
+        blog = attrs['blog']
+        user = self.context['request'].user
+        if BlogLike.objects.filter(blog=blog, user=user).exists():
+            raise serializers.ValidationError('شما قبلاً این مقاله را لایک کردید')
         return attrs
 # endregion BlogCommentReaction Model
