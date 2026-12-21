@@ -3,8 +3,8 @@ from rest_framework.views import APIView
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.permissions import IsAuthenticated, IsAdminUser, AllowAny
 from rest_framework.authentication import TokenAuthentication
-from .serializers import BlogsCategoriesSerializer, UpdateBlogsCategoriesSerializer, BlogsTagsSerializer, UpdateBlogsTagsSerializer, BlogsListSerializer, BlogSectionsListSerializer, BlogCommentsLisrSerializer, BlogDetailSerializer, BlogCommentReactionsListSerializer, BlogLikesListSerializer
-from blog.models import BlogCategory, BlogTag, Blog, BlogSection, BlogComment, BlogCommentReaction, BlogLike
+from .serializers import BlogsCategoriesSerializer, UpdateBlogsCategoriesSerializer, BlogsTagsSerializer, UpdateBlogsTagsSerializer, BlogsListSerializer, BlogSectionsListSerializer, BlogCommentsLisrSerializer, BlogDetailSerializer, BlogCommentReactionsListSerializer, BlogLikesListSerializer, BlogViewsListSerializer
+from blog.models import BlogCategory, BlogTag, Blog, BlogSection, BlogComment, BlogCommentReaction, BlogLike, BlogView
 from rest_framework import status 
 from rest_framework.parsers import JSONParser, MultiPartParser, FormParser
 from .permissions import IsAuthor, IsUser
@@ -394,4 +394,38 @@ class DeleteBlogLikeAPIView(APIView):
             return Response(data={'message': f'{pk} is deleted'}, status=status.HTTP_200_OK)
         except BlogLike.DoesNotExist:
             return Response(data={'message': 'blog like not found'}, status=status.HTTP_404_NOT_FOUND)  
+# endregion BlogLike Model
+
+
+# region BlogLike Model
+class BlogViewsListAPIView(APIView):
+    authentication_classes = (TokenAuthentication,)
+    permission_classes = (IsAuthenticated, IsAdminUser)
+    def get(self, request):
+        blog_views = BlogView.objects.filter(is_active=True)
+        blog_views_serializer = BlogViewsListSerializer(instance=blog_views, many=True)
+        return Response(data=blog_views_serializer.data, status=status.HTTP_200_OK)
+    
+    
+class DetailBlogViewAPIView(APIView):
+    authentication_classes = (TokenAuthentication,)
+    permission_classes = (IsAuthenticated, IsAdminUser)
+    def get(self, request, pk):
+        try:
+            blog_view = BlogView.objects.get(id=pk)
+            blog_view_serializer = BlogViewsListSerializer(instance=blog_view, many=False,)
+            return Response(data=blog_view_serializer.data, status=status.HTTP_200_OK)
+        except BlogView.DoesNotExist:
+            return Response(data={'message': 'blog view is not found'}, status=status.HTTP_404_NOT_FOUND)
+    
+    
+class AddBlogViewAPIView(APIView):
+    authentication_classes = ()
+    permission_classes = (AllowAny,)
+    def post(self, request):
+        blog_view_serializer = BlogViewsListSerializer(data=request.data, many=False, context={'request': request})
+        if blog_view_serializer.is_valid():
+            blog_view_serializer.save()
+            return Response(data=blog_view_serializer.data, status=status.HTTP_201_CREATED)
+        return Response(data=blog_view_serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 # endregion BlogLike Model
