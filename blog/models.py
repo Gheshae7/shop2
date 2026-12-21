@@ -103,6 +103,14 @@ class BlogView(BaseModel):
         db_table = 'blog_views'
         db_table_comment = 'This table is for counting the number of views for a blog.'
         ordering = ['is_active']
+        
+        
+        constraints = [
+            models.UniqueConstraint(
+                fields=['ip', 'blog'],
+                name='unique_ip_blog_view'
+            )
+        ]
  
  
 class BlogLike(BaseModel):

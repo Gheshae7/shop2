@@ -57,4 +57,11 @@ urlpatterns = [
     path('add-blog-like', views.AddBlogLikeAPIView.as_view(), name='add_blog_like_api'),
     path('delete-blog-like/<pk>', views.DeleteBlogLikeAPIView.as_view(), name='delete_blog_like_api'),
     # endregion BlogLike Model
+    
+    # # region BlogLike Model
+    # path('blog-likes', views.BloglikesListAPIView.as_view(), name='blog_likes_list_api'),
+    # path('detail-blog-like/<pk>', views.DetailBlogLikeAPIView.as_view(), name='detail_blog_like_api'),
+    # path('add-blog-like', views.AddBlogLikeAPIView.as_view(), name='add_blog_like_api'),
+    # path('delete-blog-like/<pk>', views.DeleteBlogLikeAPIView.as_view(), name='delete_blog_like_api'),
+    # # endregion BlogLike Model
 ]
