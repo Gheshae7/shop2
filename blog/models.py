@@ -120,7 +120,14 @@ class BlogLike(BaseModel):
         db_table = 'blog_likes'
         db_table_comment = 'This table is for counting the number of likes for a blog.'
         ordering = ['is_active']
-   
+        
+        constraints = [
+            models.UniqueConstraint(
+                fields=['user', 'blog'],
+                name='unique_user_blog_like'
+            )
+        ]
+              
 
 class BlogComment(BaseModel):
     """This class is for a blog's comments."""
