@@ -234,6 +234,7 @@ class BlogCommentsLisrSerializer(serializers.ModelSerializer):
     blog = serializers.SlugRelatedField(slug_field='name', queryset=Blog.objects.filter(is_active=True), many=False, required=True)
     parent = serializers.PrimaryKeyRelatedField(queryset=BlogComment.objects.filter(is_active=True), many=False, required=False, allow_null=True)
     author = serializers.SlugRelatedField(slug_field='username' ,queryset=User.objects.filter(is_active=True), many=False, required=False, allow_null=True)
+    count_reaction = serializers.SerializerMethodField(read_only=True)
     class Meta:
         model = BlogComment
         fields = '__all__'
@@ -250,6 +251,10 @@ class BlogCommentsLisrSerializer(serializers.ModelSerializer):
         if request and request.user.is_authenticated:
             attrs['author'] = request.user
         return attrs
+    
+    
+    def get_count_reaction(self, obj):
+        return obj.blog_reactions.count()
 # endregion BlogComment Model
 
 
