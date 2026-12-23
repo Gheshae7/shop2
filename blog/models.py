@@ -87,6 +87,10 @@ class BlogSection(BaseModel):
         db_table_comment = 'This table is for the various sections of a blog.'
         ordering = ['-order']
         
+        constraints = [
+            models.UniqueConstraint(fields=['blog', 'title'], name='unique_blog_title')
+            ]
+        
         
 class BlogView(BaseModel):
     """This class is for counting the number of views for a blog."""

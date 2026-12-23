@@ -23,6 +23,10 @@ class DiscountCode(BaseModel):
         db_table = 'discount_codes'
         db_table_comment = 'This table is for discount codes.'
         ordering = ['is_active',]
+        
+        constraints = [
+            models.CheckConstraint(condition=models.Q(value__range=(1, 100)), name='value_between_1_and_100')
+        ]
 
 
 class DiscountCodeUsage(BaseModel):
@@ -91,6 +95,10 @@ class Order(BaseModel):
         db_table_comment = 'This table is for user orders.'
         ordering = ['is_active', '-created_at']
         
+        constraints = [
+            models.UniqueConstraint(fields=['user'], condition=models.Q(status='placed'), name='unique_placed_order_per_user')
+        ]
+        
         
     @property
     def total_price(self, *args, **kwargs):
@@ -127,6 +135,10 @@ class OrderItem(BaseModel):
         db_table = 'order_items'
         db_table_comment = 'This table is created for products that are included in an order.'
         ordering = ['is_active',]
+        
+        constraints = [
+            models.UniqueConstraint(fields=['order', 'product_variant'], name='unique_product_variant_per_order')
+        ]
         
         
     @property

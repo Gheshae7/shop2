@@ -134,6 +134,10 @@ class ProductSpecification(BaseModel):
         db_table = 'product_specifications'
         db_table_comment = 'This table contains the product specifications.'
         ordering = ['is_active', '-order']
+        
+        constraints = [
+            models.UniqueConstraint(fields=['product', 'name'], name='unique_product_specification')
+        ]
            
 
 class Attribute(BaseModel):
@@ -161,7 +165,7 @@ redundant attributes and to reduce the database size by utilizing this relations
 """
     attribute = models.ForeignKey(Attribute, related_name='values_attr', on_delete=models.CASCADE, verbose_name='ویژگی')
     value = models.CharField(max_length=155, null=True, blank=True, verbose_name='مقدار ویژگی')
-    color_code = models.CharField(max_length=7, blank=True, null=True, verbose_name='کد رنگ', help_text='اگر از ویژگی رنگ استفاده کردی کد رنگ رو اینجا بزار')
+    color_code = models.CharField(max_length=7, blank=True, null=True, verbose_name='کد رنگ', help_text='اگر از ویژگی رنگ استفاده کردی کد رنگ رو اینجا بزار و حتما هم با # شروع بشه کد رنگ مرسی')
 
     def __str__(self):
         return f"{self.attribute.name} / {self.value}"
@@ -170,8 +174,11 @@ redundant attributes and to reduce the database size by utilizing this relations
     class Meta:
         db_table = 'attribute_values'
         db_table_comment = 'This table holds the value for that product attribute; for example, if the attribute is color, both the color code and the color name are included.'
-        unique_together = ('attribute', 'value')
         ordering = ['is_active', 'value']
+        
+        constraints = [
+            models.UniqueConstraint(fields=['attribute', 'value'], name='unique_attribute_value'),
+        ]
         
     
 class ProductVariant(BaseModel):
@@ -194,6 +201,12 @@ class ProductVariant(BaseModel):
         db_table_comment = 'This table shows the variations of a product that are maintained within that product.'
         ordering = ['is_active', 'stock',]
     
+        constraints = [
+            models.CheckConstraint(condition=models.Q(price__gt=0), name='price_must_be_positive'),
+            models.CheckConstraint(condition=models.Q(stock__gte=0), name='stock_cannot_be_negative'),
+            models.CheckConstraint(condition=models.Q(discount__range=(1, 100)), name='discount_between_1_and_100')
+        ]
+     
      
 class ProductsImages(BaseModel):
     """This class stores product photos—that's all."""
@@ -298,6 +311,10 @@ class ProductView(BaseModel):
         db_table = 'product_views'
         db_table_comment = 'This table is for counting the number of views for a product.'
         ordering = ['is_active']
+        
+        constraints = [
+            models.UniqueConstraint(fields=['ip', 'product'], name='unique_ip_product')
+        ]
 
 
 class RecentSearch(BaseModel):
