@@ -8,6 +8,14 @@ from account.models import User
 from django.contrib.auth import login, logout
 from django.utils.crypto import get_random_string
 from .tasks.send_emails import send_email
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
+from django.contrib.auth.tokens import PasswordResetTokenGenerator
+from django.utils.http import urlsafe_base64_encode
+from django.utils.encoding import force_bytes
+from django.utils.http import urlsafe_base64_decode
+from .token import account_activation_token
+
 
 
 class LoginRegisterView(View):
@@ -78,39 +86,54 @@ def register_account(request: HttpRequest) -> HttpResponseRedirect:
             # User not found so new user can be regestered
             except User.DoesNotExist:
                 password: str = register_form.cleaned_data.get('password')
-                confirm_password: str = register_form.cleaned_data.get('confirm_password')
-                # Checking password and confirm password 
-                if password == confirm_password:
-                    # Create and svae new user
-                    new_user: User = User.objects.create(email=register_form.cleaned_data.get('email'), is_active=False, email_active_code=get_random_string(128))
-                    new_user.set_password(password)
-                    new_user.save(update_fields=['password'])
-                    # Send an email to the user to activate their account.
-                    # send_email.apply_async(args=['فعالسازی حساب کاربری', new_user.email, {'email_active_code': new_user.email_active_code}, 'account/emails/activate_account.html'])
-                    messages.success(request, 'حساب کاربری با موفقیت ساخته شد. جهت فعالسازی حساب کاربری خود به بخش صندوق دریافت ایمیل خود مراجعه کنید')
-                    return redirect(request.META.get('HTTP_REFERER') or reverse('account:login_register_page'))
-                else:
-                    # Password != confirm password
-                    messages.error(request, 'رمز عبور و تکرار رمز عبور یکی نیستند لطفا دقت فرمایید')
-                    return redirect(request.META.get('HTTP_REFERER') or reverse('account:login_register_page'))
+                try:
+                    validate_password(password)
+                    confirm_password: str = register_form.cleaned_data.get('confirm_password')
+                    # Checking password and confirm password 
+                    if password == confirm_password:
+                        # Create and svae new user
+                        username = register_form.cleaned_data.get('email').split('@')[0]
+                        new_user: User = User.objects.create(email=register_form.cleaned_data.get('email'), is_active=False, username=username)
+                        new_user.set_password(password)
+                        new_user.save(update_fields=['password'])
+                        uid = urlsafe_base64_encode(force_bytes(new_user.id))
+                        activate_token = account_activation_token.make_token(new_user)
+                        relative_url = reverse('account:activate_account', kwargs={'activate_token': activate_token, 'uid': uid})
+                        absolute_url = request.build_absolute_uri(relative_url)
+                        # Send an email to the user to activate their account.
+                        send_email.apply_async(args=['فعالسازی حساب کاربری', new_user.email, {'absolute_url': absolute_url}, 'account/emails/activate_account.html'])
+                        messages.success(request, 'حساب کاربری با موفقیت ساخته شد. جهت فعالسازی حساب کاربری خود به بخش صندوق دریافت ایمیل خود مراجعه کنید')
+                        return redirect(request.META.get('HTTP_REFERER') or reverse('account:login_register_page'))
+                    else:
+                        # Password != confirm password
+                        messages.error(request, 'رمز عبور و تکرار رمز عبور یکی نیستند لطفا دقت فرمایید')
+                        return redirect(request.META.get('HTTP_REFERER') or reverse('account:login_register_page'))
+                except ValidationError:
+                    messages.error(request ,'رمر عبور باید شامل حروف بزرگ و کوچک انگلیسی و حداقل یک عدد و حداقل یک کاراکتر خاص باشد.')
+                    return redirect(reverse('account:login_register_page'))
         else:
             # Any error
             messages.error(request, 'رمز عبور باید شامل حروف انگلیسی بزرگ و کوچک و عدد باشد')
             return redirect(request.META.get('HTTP_REFERER') or reverse('account:login_register_page'))
 
 
-def activate_account(request: HttpRequest, email_active_code: str) -> HttpResponseRedirect:
+def activate_account(request: HttpRequest, uid: str, activate_token: str) -> HttpResponseRedirect:
     """This function for activate account users"""
 
     try:
         # activate user account
-        current_user: User = User.objects.get(email_active_code__exact=email_active_code)
-        current_user.is_active = True
-        current_user.email_active_code = get_random_string(128)
-        current_user.save()
+        pk_user = urlsafe_base64_decode(uid).decode()
+        current_user: User = User.objects.get(id=pk_user)
+        activate_token = account_activation_token.check_token(token=activate_token, user=current_user)
+        if activate_token is True:
+            current_user.is_active = True
+            current_user.save()
         # User account successfully activated
-        messages.success(request, 'حساب کاربری شما با موفقیت فعال شد')
-        return redirect(reverse('account:login_register_page'))
+            messages.success(request, 'حساب کاربری شما با موفقیت فعال شد')
+            return redirect(reverse('account:login_register_page'))
+        else:
+            messages.error(request, 'توکن شما منقضی شده است')
+            return redirect(reverse('home:home_page')) 
     # User not found so cannot be activated account
     except User.DoesNotExist:
         messages.error(request ,'حساب کاربری پیدا نشد مجدد امتحان فرمایید')
@@ -147,8 +170,13 @@ class ForgetPassword(View):
             try:
                 # User found so send email to user for reset password
                 current_user = get_user(email=forget_form.cleaned_data.get('email'))
+                uid = urlsafe_base64_encode(force_bytes(current_user.id))
+                token_generate = PasswordResetTokenGenerator()
+                reset_password_token = token_generate.make_token(current_user)
                 # Send email to recover account password
-                send_email.apply_async(args=['بازیابی کلمه عبور', current_user.email, {'email_active_code': current_user.email_active_code}, 'account/emails/reset_password.html'])
+                relative_url = reverse('account:reset_password_page', kwargs={'reset_password_token': reset_password_token, 'uid': uid})
+                absolute_url = request.build_absolute_uri(relative_url)
+                send_email.apply_async(args=['بازیابی کلمه عبور', current_user.email, {'absolute_url': absolute_url}, 'account/emails/reset_password.html'])
                 messages.success(request, 'ایمیلی جهت بازیابی کلمه عبور به شما ارسال شد')
                 return redirect(reverse('account:login_register_page'))
             # User not found
@@ -162,43 +190,62 @@ class ForgetPassword(View):
 
 
 class ResetPassword(View):
-    def get(self, request: HttpRequest, email_active_code: str) -> HttpResponse | HttpResponseRedirect:
+    def get(self, request: HttpRequest, uid: str, reset_password_token: str) -> HttpResponse | HttpResponseRedirect:
         try:
-            current_user = User.objects.get(email_active_code__exact=email_active_code, is_active=True)
-            reset_form = ResetForm
-            context = {
-                'reset_form': reset_form,
-                'user_email_active_code': email_active_code
-            }
-            return render(request, 'account/reset_password.html', context)
+            pk_user = urlsafe_base64_decode(uid).decode()
+            current_user = User.objects.get(id=pk_user, is_active=True)
+            token = PasswordResetTokenGenerator()
+            check_token = token.check_token(token=reset_password_token, user=current_user)
+            if check_token is True:
+                reset_form = ResetForm
+                context = {
+                    'reset_form': reset_form,
+                    'reset_password_token': reset_password_token,
+                    'uid': uid,
+                }
+                return render(request, 'account/reset_password.html', context)
+            else:
+                messages.error(request ,'توکن شما منقضی شده است')
+                return redirect(reverse('account:forget_password_page'))
         except User.DoesNotExist:
-            messages.error(request, 'کاربر مورد نظر پیدا نشد لطفا مجدد امتحان کنید')
+            messages.error(request, 'کاربر مورد نظر پیدا نشد.')
             return redirect(reverse('account:forget_password_page'))        
         
-    def post(self ,request: HttpRequest, email_active_code: str) -> HttpResponseRedirect:
+    def post(self ,request: HttpRequest, uid: str, reset_password_token: str) -> HttpResponseRedirect:
         try: 
             # User found so user can be reset password
-            current_user: User = User.objects.get(email_active_code__exact=email_active_code)
-            reset_form = ResetForm(request.POST)
-            if reset_form.is_valid():
-                password = reset_form.cleaned_data.get('password')
-                confirm_password = reset_form.cleaned_data.get('confirm_password')
-                # Checking password and confirm password
-                if password == confirm_password:
-                    # reset password
-                    current_user.set_password(password)
-                    current_user.email_active_code = get_random_string(128)
-                    current_user.save()
-                    messages.success(request, 'رمز عبور شما با موفقیت بازیابی شد')
-                    return redirect(reverse('home:home_page'))
+            pk_user = urlsafe_base64_decode(uid).decode()
+            current_user: User = User.objects.get(pk=pk_user, is_active=True)
+            token = PasswordResetTokenGenerator()
+            check_token = token.check_token(token=reset_password_token, user=current_user)
+            if check_token is True:
+                reset_form = ResetForm(request.POST)
+                if reset_form.is_valid():
+                    password = reset_form.cleaned_data.get('password')
+                    confirm_password = reset_form.cleaned_data.get('confirm_password')
+                    try:
+                        validate_password(password)
+                        # Checking password and confirm password
+                        if password == confirm_password:
+                            # reset password
+                            current_user.set_password(password)
+                            current_user.save()
+                            messages.success(request, 'رمز عبور شما با موفقیت بازیابی شد')
+                            return redirect(reverse('account:login_register_page'))
+                        else:
+                            # Password != confirm password
+                            messages.error(request, 'رمز عبور و تکرار رمز عبور یکی نیستند لطفا دقت فرمایید')
+                            return redirect(reverse('account:reset_password_page', kwargs={'reset_password_token': reset_password_token, 'uid': uid}))
+                    except ValidationError: 
+                        messages.error(request,'رمر عبور باید شامل حروف بزرگ و کوچک انگلیسی و حداقل یک عدد و حداقل یک کاراکتر خاص باشد.')
+                        return redirect(reverse('account:reset_password_page', kwargs={'reset_password_token': reset_password_token, 'uid': uid}))
                 else:
-                    # Password != confirm password
-                    messages.error(request, 'رمز عبور و تکرار رمز عبور یکی نیستند لطفا دقت فرمایید')
-                    return redirect(reverse('account:reset_password_page', kwargs={'email_active_code': email_active_code}))
+                    # Any error
+                    messages.error(request, 'رمز عبور باید شامل حروف انگلیسی بزرگ و کوچک و عدد باشد')
+                    return redirect(reverse('account:reset_password_page', kwargs={'reset_password_token': reset_password_token, 'uid': uid}))
             else:
-                # Any error
-                messages.error(request, 'رمز عبور باید شامل حروف انگلیسی بزرگ و کوچک و عدد باشد')
-                return redirect(reverse('account:reset_password_page', kwargs={'email_active_code': email_active_code}))
+                messages.error(request ,'توکن شما منقضی شده است')
+                return redirect(reverse('account:forget_password_page'))
 
         except User.DoesNotExist:
             # User not found so user cannot be reset password

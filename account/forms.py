@@ -15,8 +15,7 @@ class LoginForm(forms.Form):
         'type': 'password',    
     }),)
     
-    
-    
+     
 class RegisterForm(forms.Form):
     email = forms.CharField(max_length=100, required=True, widget=forms.TextInput(attrs={
         'placeholder': 'ایمیل',
@@ -38,15 +37,12 @@ class RegisterForm(forms.Form):
     }), validators=[validators.MinLengthValidator(8), validators.MaxLengthValidator(100)])
     
     
-    
-    
 class ForgetForm(forms.Form):
     email = forms.CharField(max_length=100, required=True, widget=forms.TextInput(attrs={
         'placeholder': 'مثال: example@gmail.com',
         'class': 'w-full bg-white/50 backdrop-blur-sm border border-slate-200 text-slate-800 rounded-2xl px-5 py-3.5 outline-none focus:bg-white focus:border-purple-300 focus:shadow-[0_0_0_4px_rgba(168,85,247,0.1)] transition-all duration-500 placeholder:text-slate-400',
         'type': 'text',
     }))
-    
     
     
 class ResetForm(forms.Form):
@@ -62,7 +58,6 @@ class ResetForm(forms.Form):
         'class': 'w-full bg-white/50 backdrop-blur-sm border border-slate-200 text-slate-800 rounded-2xl px-5 py-3.5 outline-none focus:bg-white focus:border-purple-300 focus:shadow-[0_0_0_4px_rgba(168,85,247,0.1)] transition-all duration-500 placeholder:text-slate-400',
         'type': 'password',    
     }), validators=[validators.MinLengthValidator(8), validators.MaxLengthValidator(100)])
-
 
 
 class ProfileUserForm(forms.ModelForm):
