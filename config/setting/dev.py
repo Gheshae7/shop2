@@ -8,17 +8,13 @@ SECRET_KEY = env("SECRET_KEY")
 DEBUG = True
 
 ALLOWED_HOSTS = [
-    '192.168.1.104',
-    '127.0.0.1',
 ]
 
 # INSTALLED_APPS = []
 
 # debug toolbar
 INTERNAL_IPS = [
-    # ...
     "127.0.0.1",
-    # ...
 ]
 
 
