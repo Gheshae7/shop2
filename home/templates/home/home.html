@@ -288,7 +288,7 @@
 
     <!-- برای پیام های پاپ آپ -->
 {% if messages %}
-    <script src="{% static "assets/js/sweetalert2.min.js" %}"></script>
+    <script src="{% static "assets/js/toastify.min.js" %}"></script>
       <script>
         {% for message in messages %}
              Toastify({
@@ -1568,7 +1568,3 @@
         }
     </script>
 {% endblock content %} 
-
-{% block footer_custom_references %}
-    <script src="{% static "assets/js/sweetalert2.min.js" %}"></script>
-{% endblock footer_custom_references %}

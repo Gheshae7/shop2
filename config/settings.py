@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "django.contrib.humanize",
+    "django.contrib.sites",
     # packages
     "captcha",
     "django_jalali",
@@ -192,3 +193,6 @@ SPECTACULAR_SETTINGS = {
 
 
 PASSWORD_RESET_TIMEOUT = 60 * 60 * 3
+
+
+SITE_ID = 1
