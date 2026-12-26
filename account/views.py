@@ -6,7 +6,6 @@ from .forms import LoginForm, RegisterForm, ForgetForm, ResetForm, ProfileUserFo
 from django.contrib import messages
 from account.models import User
 from django.contrib.auth import login, logout
-from django.utils.crypto import get_random_string
 from .tasks.send_emails import send_email
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
@@ -15,7 +14,9 @@ from django.utils.http import urlsafe_base64_encode
 from django.utils.encoding import force_bytes
 from django.utils.http import urlsafe_base64_decode
 from .token import account_activation_token
+from django.contrib.sites.models import Site
 
+domain = Site.objects.get_current().domain
 
 
 class LoginRegisterView(View):
@@ -99,9 +100,9 @@ def register_account(request: HttpRequest) -> HttpResponseRedirect:
                         uid = urlsafe_base64_encode(force_bytes(new_user.id))
                         activate_token = account_activation_token.make_token(new_user)
                         relative_url = reverse('account:activate_account', kwargs={'activate_token': activate_token, 'uid': uid})
-                        absolute_url = request.build_absolute_uri(relative_url)
+                        url = f'{domain}{relative_url}'
                         # Send an email to the user to activate their account.
-                        send_email.apply_async(args=['فعالسازی حساب کاربری', new_user.email, {'absolute_url': absolute_url}, 'account/emails/activate_account.html'])
+                        send_email.apply_async(args=['فعالسازی حساب کاربری', new_user.email, {'url': url}, 'account/emails/activate_account.html'])
                         messages.success(request, 'حساب کاربری با موفقیت ساخته شد. جهت فعالسازی حساب کاربری خود به بخش صندوق دریافت ایمیل خود مراجعه کنید')
                         return redirect(request.META.get('HTTP_REFERER') or reverse('account:login_register_page'))
                     else:
@@ -175,8 +176,8 @@ class ForgetPassword(View):
                 reset_password_token = token_generate.make_token(current_user)
                 # Send email to recover account password
                 relative_url = reverse('account:reset_password_page', kwargs={'reset_password_token': reset_password_token, 'uid': uid})
-                absolute_url = request.build_absolute_uri(relative_url)
-                send_email.apply_async(args=['بازیابی کلمه عبور', current_user.email, {'absolute_url': absolute_url}, 'account/emails/reset_password.html'])
+                url = f'{domain}{relative_url}'
+                send_email.apply_async(args=['بازیابی کلمه عبور', current_user.email, {'url': url}, 'account/emails/reset_password.html'])
                 messages.success(request, 'ایمیلی جهت بازیابی کلمه عبور به شما ارسال شد')
                 return redirect(reverse('account:login_register_page'))
             # User not found
