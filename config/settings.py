@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
+from logging import DEBUG
 from pathlib import Path
 import environ
 import os
@@ -196,3 +197,25 @@ PASSWORD_RESET_TIMEOUT = 60 * 60 * 3
 
 
 SITE_ID = 1
+
+# csrf settings
+# =================================
+
+CSRF_COOKIE_NAME = "csrftoken"
+CSRF_COOKIE_AGE = 60 * 60 * 24
+CSRF_USE_SESSIONS = False
+CSRF_COOKIE_HTTPONLY = False
+CSRF_COOKIE_SAMESITE = "Lax"
+
+# sessions settings 
+# =================================
+
+SESSION_COOKIE_AGE = 60 * 60 * 24 * 2
+SESSION_ENGINE = "django.contrib.sessions.backends.db"
+SESSION_COOKIE_NAME = "sessionid"
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = "Lax"
+SESSION_SAVE_EVERY_REQUEST = False 
+SESSION_EXPIRE_AT_BROWSER_CLOSE = False
+SESSION_COOKIE_PATH = "/"
+SESSION_COOKIE_DOMAIN = None

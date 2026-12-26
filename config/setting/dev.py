@@ -43,3 +43,30 @@ DATABASES = {
 MEDIA_ROOT = BASE_DIR / "uploads"
 STATICFILES_DIRS = [BASE_DIR / "static", ]
 STATIC_ROOT = BASE_DIR / 'collectstatic'
+
+
+
+# csrf settings
+# =================================
+
+CSRF_COOKIE_SECURE = False
+
+CSRF_TRUSTED_ORIGINS = [
+    "http://127.0.0.1:8000",
+    "http://localhost:8000",
+]
+
+
+# sessions settings 
+# =================================
+
+SESSION_COOKIE_AGE = 60 * 60 * 24 * 2
+SESSION_ENGINE = "django.contrib.sessions.backends.db"
+SESSION_COOKIE_NAME = "sessionid"
+SESSION_COOKIE_SECURE = False
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = "Lax"
+SESSION_SAVE_EVERY_REQUEST = False 
+SESSION_EXPIRE_AT_BROWSER_CLOSE = False
+SESSION_COOKIE_PATH = "/"
+SESSION_COOKIE_DOMAIN = None
