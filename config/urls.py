@@ -25,6 +25,10 @@ from drf_spectacular.views import (
     SpectacularSwaggerView,
     SpectacularRedocView,
 )
+from django.contrib.sitemaps.views import sitemap
+from home.sitemaps import StaticViewSitemap
+from product.sitemaps import ProductSitemap
+from blog.sitemaps import BlogSitemap
 
 
 urlpatterns = [
@@ -57,6 +61,17 @@ urlpatterns += [
     path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
     path('swagger/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui',),
     path('api/redoc/', SpectacularRedocView.as_view(url_name='schema'),name='redoc',),
+]
+
+
+sitemaps = {
+    "static": StaticViewSitemap,
+    'product': ProductSitemap,
+    'blog': BlogSitemap,
+    } 
+
+urlpatterns += [
+    path("sitemap.xml", sitemap, {"sitemaps": sitemaps}, name="sitemap_for_about"),
 ]
 
 
