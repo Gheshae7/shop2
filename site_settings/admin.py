@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import FooterBox, FooterLink, SiteSettings, QuestionAnswer, Feature, Ticker, HeroSection, SpecialOffer, QuickSearch
+from .models import FooterBox, FooterLink, SiteSettings, QuestionAnswer, Feature, Ticker, HeroSection, SpecialOffer, QuickSearch, HelpCard
 # Register your models here.
 
 
@@ -219,3 +219,36 @@ class QuickSearchAdmin(admin.ModelAdmin):
         "priority",
         "emoji",
     )
+    
+    
+@admin.register(HelpCard)
+class HelpCardAdmin(admin.ModelAdmin):
+    list_display = (
+        "title",
+        "emoji",
+        "hidden_text",
+        "is_active",
+        "updated_at",
+        "created_at",
+    )
+    list_filter = (
+        "created_at",
+        "updated_at",
+        "is_active",
+    )
+    readonly_fields = (
+        "updated_at",
+        "created_at",
+    )
+    date_hierarchy = "created_at"
+    search_fields = (
+        "is_active",
+        "title",
+        "emoji",
+        "hidden_text",
+    )
+    list_editable = (
+        "is_active",
+        "hidden_text",
+        "emoji",
+    )    

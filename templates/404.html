@@ -1,0 +1,746 @@
+{% extends "base.html" %}
+
+{% block title %}
+     404 صفحه یاقت نشد
+{% endblock title %}
+
+{% block header_custom_references %}
+    <style>
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-16px) rotate(4deg);
+            }
+        }
+
+        @keyframes float2 {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-10px) rotate(-3deg);
+            }
+        }
+
+        @keyframes float3 {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-8px) rotate(2deg);
+            }
+        }
+
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(1);
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: scale(1.8);
+                opacity: 0;
+            }
+        }
+
+        @keyframes gradient-shift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes spin-slow {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes spin-reverse {
+            from {
+                transform: rotate(360deg);
+            }
+
+            to {
+                transform: rotate(0deg);
+            }
+        }
+
+        @keyframes glitch {
+
+            0%,
+            100% {
+                transform: translate(0);
+            }
+
+            20% {
+                transform: translate(-3px, 2px);
+            }
+
+            40% {
+                transform: translate(3px, -2px);
+            }
+
+            60% {
+                transform: translate(-2px, 3px);
+            }
+
+            80% {
+                transform: translate(2px, -3px);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        @keyframes bounce-slow {
+
+            0%,
+            100% {
+                transform: translateY(0);
+                animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+            }
+
+            50% {
+                transform: translateY(-20px);
+                animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes orbit {
+            from {
+                transform: rotate(0deg) translateX(120px) rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg) translateX(120px) rotate(-360deg);
+            }
+        }
+
+        @keyframes orbit2 {
+            from {
+                transform: rotate(180deg) translateX(160px) rotate(-180deg);
+            }
+
+            to {
+                transform: rotate(540deg) translateX(160px) rotate(-540deg);
+            }
+        }
+
+        @keyframes orbit3 {
+            from {
+                transform: rotate(90deg) translateX(90px) rotate(-90deg);
+            }
+
+            to {
+                transform: rotate(450deg) translateX(90px) rotate(-450deg);
+            }
+        }
+
+        @keyframes type-cursor {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+        }
+
+        @keyframes number-glitch {
+
+            0%,
+            90%,
+            100% {
+                transform: translate(0);
+                filter: none;
+            }
+
+            91% {
+                transform: translate(-4px, 2px);
+                filter: hue-rotate(90deg);
+            }
+
+            93% {
+                transform: translate(4px, -2px);
+                filter: hue-rotate(180deg);
+            }
+
+            95% {
+                transform: translate(-2px, 4px);
+                filter: hue-rotate(270deg);
+            }
+
+            97% {
+                transform: translate(3px, -1px);
+                filter: hue-rotate(360deg);
+            }
+        }
+
+        .float-1 {
+            animation: float 3.5s ease-in-out infinite;
+        }
+
+        .float-2 {
+            animation: float2 4.5s ease-in-out infinite 0.5s;
+        }
+
+        .float-3 {
+            animation: float3 5s ease-in-out infinite 1s;
+        }
+
+        .float-4 {
+            animation: float 6s ease-in-out infinite 2s;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899);
+            background-size: 200% 200%;
+            animation: gradient-shift 3s ease infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .shimmer-btn {
+            background: linear-gradient(90deg, #6366f1 0%, #8b5cf6 25%, #a78bfa 50%, #8b5cf6 75%, #6366f1 100%);
+            background-size: 200% auto;
+            animation: shimmer 2.5s linear infinite;
+        }
+
+        .number-404 {
+            animation: number-glitch 4s ease-in-out infinite;
+        }
+
+        .spin-slow {
+            animation: spin-slow 12s linear infinite;
+        }
+
+        .spin-reverse {
+            animation: spin-reverse 8s linear infinite;
+        }
+
+        .bounce-slow {
+            animation: bounce-slow 2s ease-in-out infinite;
+        }
+
+        .orbit-1 {
+            animation: orbit 6s linear infinite;
+        }
+
+        .orbit-2 {
+            animation: orbit2 9s linear infinite;
+        }
+
+        .orbit-3 {
+            animation: orbit3 4s linear infinite;
+        }
+
+        .fade-up-1 {
+            animation: fadeInUp 0.6s ease forwards 0.1s;
+            opacity: 0;
+        }
+
+        .fade-up-2 {
+            animation: fadeInUp 0.6s ease forwards 0.3s;
+            opacity: 0;
+        }
+
+        .fade-up-3 {
+            animation: fadeInUp 0.6s ease forwards 0.5s;
+            opacity: 0;
+        }
+
+        .fade-up-4 {
+            animation: fadeInUp 0.6s ease forwards 0.7s;
+            opacity: 0;
+        }
+
+        .fade-up-5 {
+            animation: fadeInUp 0.6s ease forwards 0.9s;
+            opacity: 0;
+        }
+
+        .fade-scale {
+            animation: fadeInScale 0.8s ease forwards 0.2s;
+            opacity: 0;
+        }
+
+        .cursor-blink {
+            animation: type-cursor 0.8s step-end infinite;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #f8faff 0%, #f0f4ff 30%, #faf5ff 60%, #fff0f9 100%);
+        }
+
+        .card-hover {
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px -10px rgba(99, 102, 241, 0.18);
+        }
+
+        .product-img-wrap {
+            overflow: hidden;
+        }
+
+        .product-img-wrap img,
+        .product-img-wrap .emoji-wrap {
+            transition: transform 0.5s ease;
+        }
+
+        .product-img-wrap:hover .emoji-wrap {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .ring-pulse::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            border: 2px solid rgba(99, 102, 241, 0.4);
+            animation: pulse-ring 2s ease-out infinite;
+        }
+
+        .suggestion-chip {
+            transition: all 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .suggestion-chip:hover {
+            transform: scale(1.06) translateY(-2px);
+        }
+
+
+        .discount-badge {
+            background: linear-gradient(135deg, #ef4444, #4681ff);
+        }
+
+        .wishlist-btn {
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .wishlist-btn:hover {
+            transform: scale(1.25);
+        }
+
+        .progress-bar-inner {
+            transition: width 1.5s ease;
+        }
+
+
+        .noise-bg {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+        }
+
+        .error-code {
+            font-size: clamp(80px, 18vw, 180px);
+            font-weight: 900;
+            line-height: 1;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 40%, #ec4899 70%, #4681ff 100%);
+            background-size: 200% 200%;
+            animation: gradient-shift 4s ease infinite, number-glitch 5s ease-in-out infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+{% endblock header_custom_references %}
+
+{% block body_attrs %}class="hero-bg noise-bg min-h-screen overflow-x-hidden" x-data="page404()"{% endblock body_attrs %}
+
+{% block content %}
+
+    <!-- ===== MAIN 404 SECTION ===== -->
+    <main class="relative z-10">
+
+        <!-- Hero 404 -->
+        <section class="min-h-[calc(100vh-64px)] flex items-center justify-center px-4 py-16">
+            <div class="max-w-6xl mx-auto w-full">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+                    <!-- Left: Visual -->
+                    <div class="flex justify-center items-center order-1 lg:order-2">
+                        <div
+                            class="relative w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96 flex items-center justify-center">
+
+                            <!-- Outer spinning ring -->
+                            <div
+                                class="absolute inset-0 rounded-full border-2 border-dashed border-indigo-200 spin-slow">
+                            </div>
+                            <!-- Inner spinning ring -->
+                            <div
+                                class="absolute inset-4 rounded-full border-2 border-dashed border-purple-200 spin-reverse">
+                            </div>
+
+                            <!-- Bg circle -->
+                            <div
+                                class="absolute inset-8 rounded-full bg-gradient-to-br from-indigo-50 to-purple-50 shadow-inner">
+                            </div>
+
+                            <!-- Center icon -->
+                            <div class="relative z-10 text-center">
+                                <div class="bounce-slow inline-block">
+                                    <div
+                                        class="w-28 h-28 rounded-3xl bg-white shadow-2xl flex items-center justify-center mx-auto">
+                                        <span class="text-6xl">🔍</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Orbiting items -->
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="orbit-1 absolute">
+                                    <div
+                                        class="w-11 h-11 bg-white rounded-2xl shadow-lg flex items-center justify-center">
+                                        <span class="text-xl">👟</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="orbit-2 absolute">
+                                    <div
+                                        class="w-10 h-10 bg-white rounded-2xl shadow-lg flex items-center justify-center">
+                                        <span class="text-xl">⌚</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="orbit-3 absolute">
+                                    <div class="w-9 h-9 bg-white rounded-xl shadow-lg flex items-center justify-center">
+                                        <span class="text-lg">🎧</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Floating badges -->
+                            <div class="absolute -top-3 -right-3 float-1">
+                                <div class="glass rounded-2xl px-3 py-2 shadow-xl">
+                                    <div class="text-[10px] text-slate-500">کد خطا</div>
+                                    <div class="text-sm font-black text-indigo-600">۴۰۴</div>
+                                </div>
+                            </div>
+                            <div class="absolute -bottom-3 -left-3 float-2">
+                                <div class="glass rounded-2xl px-3 py-2 shadow-xl">
+                                    <div class="flex items-center gap-1">
+                                        <div class="w-2 h-2 bg-red-400 rounded-full animate-pulse"></div>
+                                        <div class="text-[10px] text-slate-500">صفحه یافت نشد</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="absolute top-1/2 -left-8 float-3 hidden sm:block">
+                                <div class="glass rounded-xl p-2 shadow-lg">
+                                    <span class="text-2xl">😕</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Right: Content -->
+                    <div class="order-2 lg:order-1 text-right">
+
+                        <!-- Error Number -->
+                        <div class="fade-scale mb-2">
+                            <div class="error-code">۴۰۴</div>
+                        </div>
+
+                        <!-- Title -->
+                        <div class="fade-up-1">
+                            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-800 mb-3 leading-tight">
+                                اوه! صفحه‌ای که دنبالش بودید
+                                <span class="gradient-text">پیدا نشد</span>
+                            </h1>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="fade-up-2">
+                            <p class="text-slate-500 text-base leading-relaxed mb-6 max-w-md">
+                                ممکنه این صفحه حذف شده، منتقل شده یا اصلاً وجود نداشته باشه. نگران نباشید، همین‌جا
+                                کمکتون می‌کنیم!
+                            </p>
+                        </div>
+
+                        <!-- Search Box -->
+                        <div class="fade-up-3 mb-6">
+                            <div class="relative max-w-md">
+                                <div class="flex items-center gap-2 bg-white border border-slate-200 rounded-2xl px-4 py-3 shadow-sm focus-within:border-indigo-400 focus-within:shadow-indigo-100 transition-all"
+                                    style="transition: box-shadow 0.2s, border-color 0.2s;">
+                                    <svg class="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                    </svg>
+                                    <input x-model="searchQ" type="text" placeholder="جستجو در فروشگاه..."
+                                        class="flex-1 text-sm text-slate-700 outline-none placeholder-slate-400 bg-transparent search-input outline-none" />
+                                    <button @click="doSearch()"
+                                        class="shimmer-btn text-white text-xs font-bold px-4 py-1.5 rounded-xl flex-shrink-0">
+                                        جستجو
+                                    </button>
+                                </div>
+
+                            </div>
+
+                            <!-- Suggestion Chips -->
+                            <div class="flex flex-wrap gap-2 mt-3">
+                                <span class="text-xs text-slate-400 self-center">جستجوهای پرطرفدار:</span>
+                                {% for search in popular_searches %}
+                                <a href="{% url "product:products_page" %}?search={{ search.query }}">
+                                    <button
+                                        class="suggestion-chip cursor-pointer bg-white border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50 text-slate-600 hover:text-indigo-600 text-xs font-medium px-3 py-1.5 rounded-xl shadow-sm">
+                                        <span>{{ search.query }}</span>
+                                    </button>
+                                </a>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <!-- CTA Buttons -->
+                        <div class="fade-up-4 flex flex-wrap gap-3 mb-8">
+                            <a href="{% url "home:home_page" %}"
+                                class="shimmer-btn text-white font-bold px-6 py-3 rounded-2xl shadow-lg shadow-indigo-200 flex items-center gap-2 text-sm">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                                </svg>
+                                برگشت به خانه
+                            </a>
+                            <a href="{% url "product:products_page" %}"
+                                class="bg-white border-2 border-slate-200 hover:border-indigo-300 text-slate-700 font-bold px-6 py-3 rounded-2xl transition-all hover:bg-indigo-50 flex items-center gap-2 text-sm shadow-sm">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                                </svg>
+                                مشاهده محصولات
+                            </a>
+                            <a href="{% url "contact:contact_us_page" %}"
+                                class="bg-white border-2 border-slate-200 hover:border-purple-300 text-slate-700 font-bold px-6 py-3 rounded-2xl transition-all hover:bg-purple-50 flex items-center gap-2 text-sm shadow-sm">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
+                                </svg>
+                                تماس با پشتیبانی
+                            </a>
+                        </div>
+
+                        <!-- Quick Links -->
+                        <div class="fade-up-5">
+                            <div class="text-xs text-slate-400 mb-3 font-medium">دسترسی سریع:</div>
+                            <div class="flex flex-wrap gap-2">
+                                    <a href="{% url "home:home_page" %}"
+                                        class="flex items-center gap-1.5 bg-white/80 hover:bg-white border border-slate-100 hover:border-indigo-200 rounded-xl px-3 py-1.5 text-xs text-slate-600 hover:text-indigo-600 transition-all shadow-sm font-medium">
+                                        <span>🏠</span>
+                                        <span>خانه</span>
+                                    </a>
+                                    <a href="tel:+989056867625"
+                                        class="flex items-center gap-1.5 bg-white/80 hover:bg-white border border-slate-100 hover:border-indigo-200 rounded-xl px-3 py-1.5 text-xs text-slate-600 hover:text-indigo-600 transition-all shadow-sm font-medium">
+                                        <span>📞</span>
+                                        <span>تماس</span>
+                                    </a>
+                                {% for category in categories %}
+                                <a href="{% url "product:products_page" %}?category={{category.name}}"
+                                        class="flex items-center gap-1.5 bg-white/80 hover:bg-white border border-slate-100 hover:border-indigo-200 rounded-xl px-3 py-1.5 text-xs text-slate-600 hover:text-indigo-600 transition-all shadow-sm font-medium">
+                                        <span>{{ category.emoji }}</span>
+                                        <span>{{ category.name }}</span>
+                                    </a>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ===== HELP CARDS ===== -->
+        <section class="relative z-10 pb-16 px-4">
+            <div class="max-w-7xl mx-auto">
+                <h2 class="text-lg font-black text-slate-700 mb-5 text-center">می‌تونیم کمک کنیم؟</h2>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    {% for card in help_cards %}
+                        <a href="{{ card.url }}">
+                            <div
+                                class="group bg-white rounded-3xl p-5 shadow-sm border border-slate-100 card-hover cursor-pointer text-center">
+                                <div class="w-12 h-12 mx-auto mb-3 rounded-2xl flex items-center justify-center transition-all duration-300 bg-black">
+                                    <span class="text-2xl">{{ card.emoji }}</span>
+                                </div>
+                                <h3 class="font-bold text-slate-800 text-sm mb-1">{{ card.title }}</h3>
+                                <p class="text-xs text-slate-500 leading-relaxed" x-text="card.desc">{{ card.short_description }}</p>
+                                <div
+                                    class="mt-3 text-indigo-600 text-xs font-semibold flex items-center justify-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                    <span>{{ card.hidden_text }}</span>
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== TOAST ===== -->
+    <div x-show="showToast" x-transition:enter="transition ease-out duration-300"
+        x-transition:enter-start="opacity-0 translate-y-4 scale-95"
+        x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+        x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100"
+        x-transition:leave-end="opacity-0 scale-95"
+        class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] bg-slate-800 text-black px-6 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-medium min-w-[220px] justify-center">
+        <div class="w-5 h-5 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0">
+            <svg class="w-3 h-3 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+            </svg>
+        </div>
+        <span x-text="toastMsg"></span>
+    </div>
+
+    <script>
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('page404', () => ({
+                searchQ: '',
+                showToast: false,
+                toastMsg: '',
+                wishlist: [],
+                cartItems: [],
+
+                hotSearches: ['کفش ورزشی', 'هدفون', 'کیف چرم', 'ساعت هوشمند', 'عینک'],
+
+                searchSuggestions: ['کفش ورزشی', 'کفش پاشنه', 'هدفون بیسیم', 'هدفون گیمینگ', 'کیف چرمی', 'کیف لپتاپ', 'ساعت هوشمند', 'ساعت مچی', 'عینک آفتابی', 'شلوار جین'],
+
+                quickLinks: [
+                    { icon: '🏠', name: 'خانه' },
+                    { icon: '👟', name: 'کفش' },
+                    { icon: '👜', name: 'کیف' },
+                    { icon: '⌚', name: 'ساعت' },
+                    { icon: '🎧', name: 'گجت' },
+                    { icon: '💍', name: 'اکسسوری' },
+                    { icon: '📞', name: 'تماس' },
+                    { icon: '❓', name: 'راهنما' },
+                ],
+
+                products: [
+                    { id: 1, name: 'کفش Nike Air Max', category: 'کفش', emoji: '👟', price: 425000, originalPrice: 850000, discount: 50, rating: 4.8, reviews: 124, stock: 7, isNew: false, isHot: true, desc: 'کفش ورزشی سبک با تکنولوژی Air Max' },
+                    { id: 2, name: 'ساعت Samsung Galaxy', category: 'ساعت', emoji: '⌚', price: 2100000, originalPrice: 2800000, discount: 25, rating: 4.9, reviews: 89, stock: 15, isNew: true, isHot: false, desc: 'ساعت هوشمند با AMOLED و GPS داخلی' },
+                    { id: 3, name: 'هدفون Sony WH-1000', category: 'گجت', emoji: '🎧', price: 1890000, originalPrice: 1890000, discount: 0, rating: 4.7, reviews: 210, stock: 32, isNew: false, isHot: true, desc: 'نویز کنسلینگ فعال و باتری ۳۰ ساعته' },
+                    { id: 4, name: 'کیف چرمی دست‌ساز', category: 'کیف', emoji: '👜', price: 890000, originalPrice: 1200000, discount: 26, rating: 4.6, reviews: 55, stock: 5, isNew: true, isHot: false, desc: 'چرم طبیعی ایتالیایی با دوخت دستی' },
+                    { id: 5, name: 'عینک Ray-Ban Classic', category: 'اکسسوری', emoji: '🕶️', price: 650000, originalPrice: 650000, discount: 0, rating: 4.5, reviews: 78, stock: 22, isNew: false, isHot: false, desc: 'لنز پلاریزه UV400 با فریم فلزی' },
+                    { id: 6, name: 'پاوربانک ۲۰۰۰۰mAh', category: 'گجت', emoji: '🔋', price: 290000, originalPrice: 380000, discount: 24, rating: 4.3, reviews: 167, stock: 60, isNew: true, isHot: false, desc: 'شارژ سریع ۶۵ واتی USB-C' },
+                    { id: 7, name: 'کوله لپتاپ ضدآب', category: 'کیف', emoji: '🎒', price: 380000, originalPrice: 520000, discount: 27, rating: 4.4, reviews: 93, stock: 45, isNew: false, isHot: true, desc: 'مناسب لپتاپ ۱۵ اینچ با جیب‌های متعدد' },
+                    { id: 8, name: 'اسپیکر JBL Flip', category: 'گجت', emoji: '🔊', price: 780000, originalPrice: 1050000, discount: 26, rating: 4.6, reviews: 312, stock: 18, isNew: false, isHot: true, desc: 'اسپیکر ضدآب با باتری ۱۲ ساعته' },
+                ],
+
+                helpCards: [
+                    { icon: '💬', title: 'چت آنلاین', desc: 'همین الان با کارشناسان ما صحبت کنید', action: 'شروع چت', bg: 'bg-indigo-50 group-hover:bg-indigo-100' },
+                    { icon: '📞', title: 'تماس تلفنی', desc: '۰۲۱-۱۲۳۴-۵۶۷۸ در ساعات اداری', action: 'تماس بگیرید', bg: 'bg-green-50 group-hover:bg-green-100' },
+                    { icon: '📧', title: 'ارسال ایمیل', desc: 'پاسخ در کمتر از ۲۴ ساعت', action: 'ارسال ایمیل', bg: 'bg-blue-50 group-hover:bg-blue-100' },
+                    { icon: '❓', title: 'سوالات متداول', desc: 'پاسخ سریع به سوالات رایج', action: 'مشاهده FAQ', bg: 'bg-amber-50 group-hover:bg-amber-100' },
+                ],
+
+                toggleWishlist(id) {
+                    if (this.wishlist.includes(id)) {
+                        this.wishlist = this.wishlist.filter(i => i !== id);
+                        this.notify('از علاقه‌مندی‌ها حذف شد');
+                    } else {
+                        this.wishlist.push(id);
+                        this.notify('به علاقه‌مندی‌ها اضافه شد ❤️');
+                    }
+                },
+
+                addToCart(id) {
+                    if (!this.cartItems.includes(id)) {
+                        this.cartItems.push(id);
+                        this.notify('محصول به سبد خرید اضافه شد 🛒');
+                    }
+                },
+
+                doSearch() {
+                    fetch(`/products/?search=${this.searchQ}`, {
+                        method: 'GET',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                    }).then(func => {
+                        window.location.href = `/products/?search=${this.searchQ}`
+                    })
+                },
+
+                notify(msg) {
+                    this.toastMsg = msg;
+                    this.showToast = true;
+                    setTimeout(() => this.showToast = false, 2500);
+                }
+            }));
+        });
+
+
+    </script>
+{% endblock content %}

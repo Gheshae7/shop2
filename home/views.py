@@ -1,10 +1,11 @@
 from django.shortcuts import render
 from django.views.generic import TemplateView
 from product.models import Category, Product, Brand, ProductsImages
-from site_settings.models import QuestionAnswer, Feature, Ticker, HeroSection, SpecialOffer
+from site_settings.models import QuestionAnswer, Feature, Ticker, HeroSection, SpecialOffer, HelpCard
 from django.db.models import Count, Prefetch, Sum, Min, Max, Avg
 from django.utils.timezone import now
 from datetime import timedelta
+from product.models import Category, RecentSearch
 
 # Create your views here.
 
@@ -85,3 +86,13 @@ class HomePageView(TemplateView):
             return ['home/includes/grid_view_products.html']
 
         return [self.template_name]
+
+
+def custom_404_view(request, exp):
+    context = {
+        'help_cards': HelpCard.objects.filter(is_active=True)[:4],
+        'categories': Category.objects.filter(is_active=True, parent__isnull=False),
+        'popular_searches': RecentSearch.objects.values('query').annotate(searches_count=Count('id')).order_by('-searches_count')[:6]
+    }
+
+    return render( request, '404.html', context=context, status=404)

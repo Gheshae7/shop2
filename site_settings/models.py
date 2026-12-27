@@ -186,4 +186,24 @@ class QuickSearch(BaseModel):
         db_table = 'quick_searches'
         db_table_comment = 'This table is for quick searches, and the site admin can manage its contents.'
         ordering = ['is_active']
-        
+ 
+ 
+class HelpCard(BaseModel):
+    """This model is for the cards on the 404 page, and possibly for other pages as well."""
+    
+    title = models.CharField(max_length=50, null=False, blank=False, verbose_name='عنوان')
+    short_description = models.CharField(max_length=100, null=False, blank=False, verbose_name='توصیخ خیلی کوتاه')
+    emoji = models.CharField(max_length=10, null=False, blank=False, verbose_name='ایموجی', help_text='حتما این رو بزارش')
+    hidden_text = models.CharField(max_length=50, null=False, blank=False, verbose_name='متن مخفی', help_text='وقتی کاربر موسش را روی قسمت مورد نظر میبرد این متن نمایش داده می شود')
+    url = models.CharField(max_length=500, null=False, blank=False, verbose_name='لینکی گه کاربر به سمت آن هدایت می شود', help_text='اگر url هستش  url بزارید')
+    
+    
+    def __str__(self):
+        return self.title
+    
+    
+    class Meta:
+        db_table = 'help_cards'
+        db_table_comment = 'This table is for the cards on the 404 page, and possibly for other pages as well.'
+        ordering = ['is_active']
+       
