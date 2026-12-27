@@ -629,7 +629,7 @@
                         <a href={% url "product:product_detail_page" slug=product.slug %}>
 
                 <div class="relative overflow-hidden h-40">
-                  <img src="{{ product.images.first.image.url }}"
+                  <img src="{{ product.images.first.image.url }}" alt="{{ product.name }}"
                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                         </a>
 
