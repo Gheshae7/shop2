@@ -208,6 +208,18 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/ed/d2/61159bc6efd1bf16adc4a2a48f7ace2080d1f7aef054f606d1857cab490c/django-rest-framework-0.1.0.tar.gz", hash = "sha256:47a8f496fa69e3b6bd79f68dd7a1527d907d6b77f009e9db7cf9bb21cc565e4a", size = 969, upload-time = "2017-07-20T17:14:33.345Z" }
 
 [[package]]
+name = "django-robots"
+version = "7.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "django" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/04/14/167b10e93767c5d22450835e01fed6f3a515171e06c0f68dab245009f1d0/django_robots-7.0.tar.gz", hash = "sha256:efe3cd1d97768aa2ac24cb50ffa0f3c0c380024d442f64bd834f46228f0aab7b", size = 106845, upload-time = "2026-11-01T11:14:14.007Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/d6/19/2b0e0669acaf163db0b062ec0edb10e912bfec1b719dd8a757db9fb9ca15/django_robots-7.0-py3-none-any.whl", hash = "sha256:942580b3c93e54d66e60f4795e279de3b99e4092f32460e68cddf62c1b00d8c4", size = 60288, upload-time = "2026-11-01T11:14:12.717Z" },
+]
+
+[[package]]
 name = "django-simple-captcha"
 version = "0.6.3"
 source = { registry = "https://pypi.org/simple" }
@@ -580,6 +592,7 @@ dependencies = [
     { name = "django-multi-captcha-admin" },
     { name = "django-ranged-response" },
     { name = "django-rest-framework" },
+    { name = "django-robots" },
     { name = "django-simple-captcha" },
     { name = "django-summernote" },
     { name = "drf-spectacular" },
@@ -619,6 +632,7 @@ requires-dist = [
     { name = "django-multi-captcha-admin", specifier = "==2.0.0" },
     { name = "django-ranged-response", specifier = "==0.2.0" },
     { name = "django-rest-framework", specifier = ">=0.1.0" },
+    { name = "django-robots", specifier = ">=7.0" },
     { name = "django-simple-captcha", specifier = "==0.6.3" },
     { name = "django-summernote", specifier = "==0.8.20.0" },
     { name = "drf-spectacular", specifier = ">=0.30.0" },
