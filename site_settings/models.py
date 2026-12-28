@@ -138,7 +138,7 @@ class HeroSection(FileCleanupMixin, BaseModel):
     main_title = models.CharField(max_length=120, null=False, blank=False, verbose_name='عنوان اصلی')
     description = models.CharField(max_length=350, null=False, blank=False, verbose_name='توضیحات')
     btn_text = models.CharField(max_length=55, null=False, blank=False, verbose_name='متن درون دکمه')
-    btn_url = models.CharField(max_length=512, null=False, blank=False, verbose_name='url دکمه')
+    btn_url = models.CharField(max_length=512, null=False, blank=False, verbose_name='url دکمه', help_text='دامین سایت رو نزاید')
     small_image = models.ImageField(upload_to='site_setting/hero_section', null=False, blank=False, verbose_name='عکس کوچک')
     big_image = models.ImageField(upload_to='site_setting/hero_section', null=False, blank=False, verbose_name='عکس بزرگ')
     
