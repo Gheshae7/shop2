@@ -1,5 +1,6 @@
 from django.db import models
 from basic.base_model import BaseModel
+from basic.mixins import FileCleanupMixin
 from django.utils.text import slugify
 from account.models import User
 from django.core.validators import MaxValueValidator, MinValueValidator
@@ -40,7 +41,7 @@ class BlogTag(BaseModel):
         ordering = ['name']
         
 
-class Blog(BaseModel):
+class Blog(FileCleanupMixin, BaseModel):
     """This class is for posts or blogs."""
     
     name = models.CharField(max_length=450, null=False, blank=False, unique=True, verbose_name='نام مقاله')

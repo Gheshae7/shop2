@@ -1,10 +1,11 @@
 from django.db import models
 from django.contrib.auth.models import AbstractUser
 from django.utils.translation import gettext_lazy as _
+from basic.mixins import FileCleanupMixin
 
 
 
-class User(AbstractUser):
+class User(FileCleanupMixin, AbstractUser):
     """This is the user class, to which I've added a few fields."""
     
     email = models.EmailField(_("email address"), blank=True, unique=True)

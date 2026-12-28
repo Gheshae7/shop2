@@ -1,5 +1,6 @@
 from django.db import models
 from basic.base_model import BaseModel
+from basic.mixins import FileCleanupMixin
 
 # Create your models here.
 
@@ -51,7 +52,7 @@ class Skill(BaseModel):
         ordering = ['is_active',]
         
         
-class TeamMember(BaseModel):
+class TeamMember(FileCleanupMixin, BaseModel):
     """This table is used for team members."""
     
     full_name = models.CharField(max_length=150, null=False, blank=False, verbose_name='نام و نام خانوادگی')

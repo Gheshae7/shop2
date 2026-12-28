@@ -3,10 +3,11 @@ from basic.base_model import BaseModel
 from django.core.validators import MaxValueValidator, MinValueValidator
 from account.models import User
 from django.utils.translation import gettext_lazy as _
+from basic.mixins import FileCleanupMixin
 
 
 
-class Category(BaseModel):
+class Category(FileCleanupMixin, BaseModel):
     """This class is for products categories."""
     
     name = models.CharField(max_length=120, null=False, blank=False, verbose_name='نام دسته بندی', unique=True)
@@ -208,7 +209,7 @@ class ProductVariant(BaseModel):
         ]
      
      
-class ProductsImages(BaseModel):
+class ProductsImages(FileCleanupMixin, BaseModel):
     """This class stores product photos—that's all."""
     
     product = models.ForeignKey(Product, related_name='images', on_delete=models.CASCADE)

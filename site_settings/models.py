@@ -2,6 +2,7 @@ from django.db import models
 from basic.base_model import BaseModel
 from django.utils.translation import gettext_lazy as _
 from product.models import Product
+from basic.mixins import FileCleanupMixin
 
 
 class FooterBox(BaseModel):
@@ -35,7 +36,7 @@ class FooterLink(BaseModel):
         db_table_comment = "This table is for the site's footer links."
 
 
-class SiteSettings(BaseModel):
+class SiteSettings(FileCleanupMixin, BaseModel,):
     """This class displays site settings, such as the site logo, copyright text, etc."""
     
     name = models.CharField(max_length=200, null=False, blank=False, verbose_name='نام سایت')
@@ -130,7 +131,7 @@ class Ticker(BaseModel):
         ordering = ['is_active']
         
 
-class HeroSection(BaseModel):
+class HeroSection(FileCleanupMixin, BaseModel):
     """This class is for the upper section of the site, below the header."""
     
     short_title = models.CharField(max_length=35, null=False, blank=False, verbose_name='عنوان کوتاه')
@@ -152,7 +153,7 @@ class HeroSection(BaseModel):
         db_table_comment = 'This table is for the upper section of the site, below the header.'
 
 
-class SpecialOffer(BaseModel):
+class SpecialOffer(FileCleanupMixin, BaseModel):
     """This class is for special_offers index page."""
     
     main_title = models.CharField(max_length=75, null=False, blank=False, verbose_name='عنوان اصلی')
