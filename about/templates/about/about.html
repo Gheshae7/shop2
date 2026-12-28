@@ -5,6 +5,7 @@
 {% endblock title %}
 
 {% block header_custom_references %}
+    <link rel="stylesheet" href="{% static "assets/css/swiper-bundle.min.css" %}">
     <style>
 
 
@@ -1439,3 +1440,7 @@
         </div>
     </section>
 {% endblock content %}
+
+{% block footer_custom_references %}
+        <script src="{% static "assets/js/swiper-bundle.min.js" %}"></script>
+{% endblock footer_custom_references %}
