@@ -66,7 +66,7 @@ def header_base(request):
             is_active=True
         ).values('logo', 'phone', 'address', 'youtube_channel', 'linkedin_channel', 'instagram_channel', 'telegram_channel').first(),
         'MEDIA_URL': settings.MEDIA_URL,
-        'quick_searches': QuickSearch.objects.filter(is_active=True).order_by('-priority'),
+        'quick_searches': QuickSearch.objects.filter(is_active=True).order_by('-priority')[:6],
     }
 
 
