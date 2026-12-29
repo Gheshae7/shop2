@@ -441,7 +441,7 @@
                             {% endif %}
                         </div>
                         {% if product.comments_avg %}
-                            <span class="text-sm font-700 text-gray-800">{{ product.comments_avg }}</span>
+                            <span class="text-sm font-700 text-gray-800">{{ product.comments_avg|floatformat:2 }}</span>
                         {% endif %}
                         <span class="text-sm text-gray-400">{{ comments_count }} نظر</span>
                     </div>
