@@ -18,6 +18,7 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include, re_path
 from django.conf import settings
+from config.settings import DEBUG
 from django.conf.urls.static import static
 from debug_toolbar.toolbar import debug_toolbar_urls
 from drf_spectacular.views import (
@@ -46,7 +47,10 @@ urlpatterns = [
     path('order/', include('order.urls')),
     path('about-us/', include('about.urls')),
     
-] + debug_toolbar_urls()
+]
+
+# if DEBUG:
+#     urlpatterns += [debug_toolbar_urls(),]
 
 urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

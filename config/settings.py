@@ -16,7 +16,8 @@ import environ
 import os
 
 
-
+# SECURITY WARNING: don't run with debug turned on in production!
+DEBUG = True
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -47,7 +48,6 @@ INSTALLED_APPS = [
     # packages
     "captcha",
     "django_jalali",
-    "debug_toolbar",
     "django_summernote",
     "rest_framework",
     "rest_framework.authtoken",
@@ -67,15 +67,21 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "django.middleware.csp.ContentSecurityPolicyMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
-    # packages
-    "debug_toolbar.middleware.DebugToolbarMiddleware",
 ]
+
+
+
+if DEBUG:
+    MIDDLEWARE += ["debug_toolbar.middleware.DebugToolbarMiddleware",]
+    INSTALLED_APPS += ["debug_toolbar",]
+    
 
 ROOT_URLCONF = "config.urls"
 
@@ -96,8 +102,6 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = "config.wsgi.application"
-
-
 
 AUTH_USER_MODEL = 'account.User'
 
@@ -142,9 +146,6 @@ MEDIA_URL = "/media/"
 
 
 
-
-
-
 # captcha
 CAPTCHA_FONT_SIZE = 30
 CAPTCHA_LENGTH = 5
@@ -176,9 +177,6 @@ CELERY_BROKER_URL = 'redis://127.0.0.1:6379/0'
 CELERY_RESULT_BACKEND = 'redis://127.0.0.1:6379/0'
 
 
-
-
-
 # DRF settings
 REST_FRAMEWORK = {
     'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
@@ -206,7 +204,7 @@ SITE_ID = 1
 CSRF_COOKIE_NAME = "csrftoken"
 CSRF_COOKIE_AGE = 60 * 60 * 24
 CSRF_USE_SESSIONS = False
-CSRF_COOKIE_HTTPONLY = False
+CSRF_COOKIE_HTTPONLY = True
 CSRF_COOKIE_SAMESITE = "Lax"
 
 # sessions settings 
@@ -221,3 +219,4 @@ SESSION_SAVE_EVERY_REQUEST = False
 SESSION_EXPIRE_AT_BROWSER_CLOSE = False
 SESSION_COOKIE_PATH = "/"
 SESSION_COOKIE_DOMAIN = None
+
