@@ -88,11 +88,41 @@ class HomePageView(TemplateView):
         return [self.template_name]
 
 
-def custom_404_view(request, exp):
+def custom_404_view(request, exception):
     context = {
         'help_cards': HelpCard.objects.filter(is_active=True)[:4],
         'categories': Category.objects.filter(is_active=True, parent__isnull=False),
         'popular_searches': RecentSearch.objects.values('query').annotate(searches_count=Count('id')).order_by('-searches_count')[:6]
     }
 
-    return render( request, '404.html', context=context, status=404)
+    return render(request, '404.html', context=context, status=404)
+
+
+def custom_500_view(request, exception):
+    context = {
+        'help_cards': HelpCard.objects.filter(is_active=True)[:4],
+        'categories': Category.objects.filter(is_active=True, parent__isnull=False),
+        'popular_searches': RecentSearch.objects.values('query').annotate(searches_count=Count('id')).order_by('-searches_count')[:6]
+    }
+
+    return render(request, '500.html', context=context, status=500)
+
+
+def custom_403_view(request, exception):
+    context = {
+        'help_cards': HelpCard.objects.filter(is_active=True)[:4],
+        'categories': Category.objects.filter(is_active=True, parent__isnull=False),
+        'popular_searches': RecentSearch.objects.values('query').annotate(searches_count=Count('id')).order_by('-searches_count')[:6]
+    }
+
+    return render(request, '403.html', context=context, status=403)
+
+
+def custom_400_view(request, exception):
+    context = {
+        'help_cards': HelpCard.objects.filter(is_active=True)[:4],
+        'categories': Category.objects.filter(is_active=True, parent__isnull=False),
+        'popular_searches': RecentSearch.objects.values('query').annotate(searches_count=Count('id')).order_by('-searches_count')[:6]
+    }
+
+    return render(request, '400.html', context=context, status=400)

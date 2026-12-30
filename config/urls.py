@@ -80,4 +80,8 @@ urlpatterns += [
 urlpatterns += [re_path(r'^robots\.txt', include('robots.urls'))]
 
 
-handler404 = 'home.views.custom_404_view'
+if not settings.DEBUG:
+    handler404 = 'home.views.custom_404_view'
+    handler500 = 'home.views.custom_500_view'
+    handler403 = 'home.views.custom_403_view'
+    handler400 = 'home.views.custom_400_view'
