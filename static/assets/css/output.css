@@ -9407,15 +9407,20 @@
 }
 @font-face {
   font-family: 'Dana';
-  src: url('../fonts/Dana/DanaVF.ttf') format('truetype'),;
+  src: url('../fonts/Dana/DanaVF.ttf') format('truetype');
+  font-display: swap;
 }
 @font-face {
   font-family: 'Rokh';
-  src: url('../fonts/Rokh/RokhVFGX.ttf') format('truetype'),;
+  src: url('../fonts/Rokh/RokhVFGX.ttf') format('truetype');
+  font-display: swap;
+
 }
 @font-face {
   font-family: 'PlusJakartaSans';
-  src: url('../fonts/PlusJakartaSans/PlusJakartaSans-VariableFont_wght.ttf') format('truetype'),;
+  src: url('../fonts/PlusJakartaSans/PlusJakartaSans-VariableFont_wght.ttf') format('truetype');
+  font-display: swap;
+
 }
 html {
   scroll-behavior: smooth;

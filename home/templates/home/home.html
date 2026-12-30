@@ -346,15 +346,28 @@
                 <!-- محفظه اصلی (کپسول بزرگ) -->
                 <div class="absolute w-[280px] h-[450px] rounded-[100px] overflow-hidden shadow-2xl transition-transform duration-700 ease-out z-20"
                     :style="`transform: translate(${mouseX * 15}px, ${mouseY * 15}px)`">
-                    <img src="{{ hero_section.big_image.url }}" alt="{{ hero_section.short_title }}" class="w-full h-full object-cover" />
+                   <img
+                        src="{{ hero_section.small_image.url }}"
+                        alt="{{ hero_section.short_title }}"
+                        width="618"
+                        height="495"
+                        class="w-full h-full object-cover scale-110 p-[20px]"
+                    />
+
                     <div class="absolute inset-0 bg-black/5 hover:bg-transparent transition-colors"></div>
                 </div>
 
                 <!-- محفظه فرعی (تصویر جزئیات - برش دایره‌ای) -->
                 <div class="absolute top-[15%] left-[5%] w-[160px] h-[160px] rounded-full overflow-hidden shadow-lg border-4 border-white transition-transform duration-1000 ease-out z-30 hidden md:block"
                     :style="`transform: translate(${mouseX * 30}px, ${mouseY * 30}px)`">
-                    <img src="{{ hero_section.small_image.url }}" alt="{{ hero_section.short_title }}"
-                        class="w-full h-full object-cover scale-110 p-[20px]" />
+                    <img
+                        src="{{ hero_section.small_image.url }}"
+                        alt="{{ hero_section.short_title }}"
+                        width="618"
+                        height="495"
+                        class="w-full h-full object-cover scale-110 p-[20px]"
+                    />
+
                 </div>
 
                 {% comment %} <!-- کارت اطلاعات شناور (مینیمال) -->

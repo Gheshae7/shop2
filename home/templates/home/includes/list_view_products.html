@@ -6,10 +6,13 @@
         <div
             class="bg-white rounded-2xl border border-slate-100 hover:border-indigo-200 hover:shadow-xl hover:shadow-indigo-50 transition-all flex gap-4 p-4 group">
             <div class="relative flex-shrink-0 overflow-hidden rounded-2xl">
-                <img src="{{ product.images.first.image.url }}"
-                alt="{{ product.name }}"
-                    class="w-32 h-32 object-cover group-hover:scale-105 transition-transform duration-300">
-
+                <img
+                    src="{{ product.images.first.image.url }}"
+                    alt="{{ product.name }}"
+                    width="800"
+                    height="800"
+                    class="w-32 h-32 object-cover group-hover:scale-105 transition-transform duration-300"
+                />
                 {% if product.discount > 0 %}
                 <span class="absolute top-2 right-2 bg-red-500 text-white text-[9px] font-black px-1.5 py-0.5 rounded-lg">%{{ product.discount }} تخفیف</span>
                 {% endif %}
